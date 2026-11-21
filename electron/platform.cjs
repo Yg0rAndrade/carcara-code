@@ -19,6 +19,9 @@ const TABLE = {
     openCmd: 'start',
     opencodeBin: 'opencode.cmd',
     whichCmd: 'where',
+    // Ícone da janela (barra de tarefas/Alt+Tab): o .ico traz 16..256 desenhados à mão; o
+    // PNG de 1024 reduzido pelo Windows fica serrilhado/pixelado em 16-32px.
+    windowIcon: 'icon.ico',
     // Ver chromiumDisabledFeaturesFor: o rastreio de oclusão congelava o rAF do preview.
     chromiumDisabledFeatures: ['CalculateNativeWinOcclusion'],
     shells: [
@@ -55,6 +58,7 @@ const TABLE = {
     openCmd: 'open',
     opencodeBin: 'opencode',
     whichCmd: 'which',
+    windowIcon: 'icon.png',
     chromiumDisabledFeatures: [],
     shells: [
       { id: 'zsh', label: 'zsh', cmd: 'zsh', loginArgs: ['-l'] },
@@ -79,6 +83,7 @@ const TABLE = {
     openCmd: 'xdg-open',
     opencodeBin: 'opencode',
     whichCmd: 'which',
+    windowIcon: 'icon.png',
     chromiumDisabledFeatures: [],
     shells: [
       { id: 'bash', label: 'bash', cmd: 'bash', loginArgs: [] },
@@ -147,6 +152,11 @@ function whichCmdFor(platform = process.platform) {
 // Identidade registrada via app.setName() (ver comentário do appId na TABELA acima).
 function appIdFor(platform = process.platform) {
   return tableFor(platform).appId;
+}
+
+// Nome do arquivo do ícone da janela, dentro de build/.
+function windowIconFor(platform = process.platform) {
+  return tableFor(platform).windowIcon;
 }
 
 const isWin = process.platform === 'win32';
@@ -230,6 +240,7 @@ module.exports = {
   shellChoicesFor,
   whichCmdFor,
   appIdFor,
+  windowIconFor,
   fixLoginPath,
   macMenuTemplate,
   titleBarFor,

@@ -9,7 +9,10 @@ const {
   isWin,
   isMac,
   isLinux,
+  windowIconFor,
 } = require('../electron/platform.cjs');
+const fs = require('fs');
+const path = require('path');
 
 function assert(cond, msg) {
   if (!cond) throw new Error('ASSERT: ' + msg);
@@ -30,6 +33,13 @@ assert(tableFor('win32') === TABLE.win32, 'tableFor win32');
 assert(tableFor('win32').opencodeBin === 'opencode.cmd', 'opencodeBin win32');
 assert(tableFor('linux').opencodeBin === 'opencode', 'opencodeBin linux');
 assert(tableFor('darwin').opencodeBin === 'opencode', 'opencodeBin darwin');
+// Ícone da janela: .ico no Windows (tamanhos pequenos nítidos), PNG nos outros.
+for (const os of ['win32', 'darwin', 'linux'])
+  assert(
+    fs.existsSync(path.join(__dirname, '..', 'build', windowIconFor(os))),
+    `build/${windowIconFor(os)} existe (${os})`,
+  );
+assert(windowIconFor('win32') === 'icon.ico', 'windowIcon win32 = icon.ico');
 
 // shellFor preserva o comportamento do antigo shellForOS
 assert(shellFor('win32', {}) === 'powershell.exe', 'win sem COMSPEC -> powershell');

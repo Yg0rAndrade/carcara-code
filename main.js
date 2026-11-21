@@ -74,6 +74,7 @@ let tunnels = null;
 
 const APP_NAME = 'Carcará Code';
 const APP_ICON = path.join(__dirname, 'build', 'icon.png');
+const WINDOW_ICON = path.join(__dirname, 'build', platform.windowIconFor());
 
 // Nome e identidade registrados no SO (agrupa o ícone certo na taskbar/dock).
 // Ver electron/platform.cjs › TABLE.<so>.appId: no Linux é ASCII sem espaço,
@@ -364,7 +365,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 600,
     title: APP_NAME,
-    icon: APP_ICON,
+    icon: WINDOW_ICON,
     backgroundColor: '#191615',
     autoHideMenuBar: true,
     // Nasce com as últimas cores do tema (config.json): sem isso, os botões nativos
