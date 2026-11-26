@@ -53,6 +53,22 @@ const RECIPES = {
       install: ['curl -fsSL https://antigravity.google/cli/install.sh | bash', 'agy install'],
     },
   },
+  // Drael (drael.sh): o script oficial traz o próprio Node e instala por usuário
+  // (%LOCALAPPDATA%\Drael no Windows, ~/.drael nos outros). Atualiza sozinho; o
+  // `drael update` força na hora.
+  drael: {
+    docs: 'https://drael.sh/docs/install',
+    win: {
+      install: [
+        'powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://drael.sh/install.ps1 | iex"',
+      ],
+      update: ['drael update'],
+    },
+    unix: {
+      install: ['curl -fsSL https://drael.sh/install.sh | sh'],
+      update: ['drael update'],
+    },
+  },
   claude: {
     docs: 'https://docs.claude.com/en/docs/claude-code/setup',
     win: {
@@ -98,6 +114,16 @@ const CATALOG = {
     // Antigravity é app do Windows: sem comando reversível; delegamos pros "Apps" do SO.
     uninstall: { kind: 'os-apps', note_key: 'settings.uninstallAgyNote' },
   },
+  drael: {
+    key: 'drael',
+    bin: 'drael',
+    latest: { type: 'npm', pkg: '@drael/code' },
+    uninstall: {
+      kind: 'command',
+      run: 'drael uninstall',
+      note_key: 'settings.uninstallDraelNote',
+    },
+  },
   claude: {
     key: 'claude',
     bin: 'claude',
@@ -110,7 +136,7 @@ const CATALOG = {
   },
 };
 
-const INSTALLABLE_KEYS = ['codex', 'opencode', 'agy', 'claude'];
+const INSTALLABLE_KEYS = ['codex', 'opencode', 'agy', 'drael', 'claude'];
 
 const slot = (platform) => (platform === 'win32' ? 'win' : 'unix');
 

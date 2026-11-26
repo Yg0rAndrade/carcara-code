@@ -69,16 +69,20 @@ describe('buildResumeCommand', () => {
     expect(buildResumeCommand('codex', {}, '', { agyYolo: true })).toBe('codex');
     expect(buildResumeCommand('claude', {}, '', { agyYolo: true })).toBe('claude');
   });
+  it('drael sobe só o binário (sem resume)', () => {
+    expect(buildResumeCommand('drael', {}, '')).toBe('drael');
+  });
   it('custom usa a string do projeto (ou claude se vazia)', () => {
     expect(buildResumeCommand('custom', {}, 'gemini')).toBe('gemini');
     expect(buildResumeCommand('custom', {}, '  ')).toBe('claude');
   });
-  it('VALID_CLIS contém exatamente as 7 chaves', () => {
+  it('VALID_CLIS contém exatamente as 8 chaves', () => {
     expect(VALID_CLIS).toEqual([
       'claude',
       'codex',
       'opencode',
       'agy',
+      'drael',
       'carcara',
       'custom',
       'shell',

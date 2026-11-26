@@ -124,10 +124,10 @@ describe('cmpVersions / computeUpdateAvailable', () => {
 });
 
 describe('catalogFor / INSTALLABLE_KEYS', () => {
-  it('cobre as 4 CLIs e propaga receita + guia', () => {
-    expect(INSTALLABLE_KEYS).toEqual(['codex', 'opencode', 'agy', 'claude']);
+  it('cobre as 5 CLIs e propaga receita + guia', () => {
+    expect(INSTALLABLE_KEYS).toEqual(['codex', 'opencode', 'agy', 'drael', 'claude']);
     const keys = catalogFor('linux').map((e) => e.key);
-    expect(keys).toEqual(['codex', 'opencode', 'agy', 'claude']);
+    expect(keys).toEqual(['codex', 'opencode', 'agy', 'drael', 'claude']);
     expect(keys).not.toContain('custom');
     for (const e of catalogFor('linux')) {
       expect(e.docs).toMatch(/^https:\/\//);

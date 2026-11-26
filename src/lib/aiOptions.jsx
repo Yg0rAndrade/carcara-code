@@ -7,6 +7,7 @@ import {
   CodexIcon,
   OpenCodeIcon,
   AntigravityIcon,
+  DraelIcon,
   CarcaraIcon,
 } from '@/lib/cliIcons.jsx';
 import { cn } from '@/lib/utils';
@@ -47,6 +48,15 @@ export const AI_OPTIONS = [
     Icon: AntigravityIcon,
     fullColor: true,
     desc: 'settings.aiAgyDesc',
+  },
+  {
+    key: 'drael',
+    label: 'Drael',
+    cmd: 'drael',
+    color: '#a3a3a3',
+    Icon: DraelIcon,
+    fullColor: true,
+    desc: 'settings.aiDraelDesc',
   },
   {
     key: 'carcara',

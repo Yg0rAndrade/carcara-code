@@ -3,8 +3,14 @@
 // das CLIs que não são o claude (o --resume do claude depende do filesystem e fica
 // no main.js). Ver docs/superpowers/specs/2026-07-03-multiplas-ias-por-projeto-design.md.
 
-const AI_CLIS = { claude: 'claude', opencode: 'opencode', agy: 'agy', codex: 'codex' };
-const VALID_CLIS = ['claude', 'codex', 'opencode', 'agy', 'carcara', 'custom', 'shell'];
+const AI_CLIS = {
+  claude: 'claude',
+  opencode: 'opencode',
+  agy: 'agy',
+  codex: 'codex',
+  drael: 'drael',
+};
+const VALID_CLIS = ['claude', 'codex', 'opencode', 'agy', 'drael', 'carcara', 'custom', 'shell'];
 
 // { projectCli[path] } pode estar em 3 formatos: novo { ais, custom }, antigo por
 // projeto { cli, custom } e global legado (cfg.cli / cfg.cliCustom). Sempre devolve
