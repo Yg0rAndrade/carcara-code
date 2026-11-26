@@ -99,7 +99,10 @@
     "remove_project_message": "\"{name}\" uit de lijst verwijderen? Het project op schijf wordt NIET verwijderd.",
     "cancel_button": "Annuleren",
     "remove_button": "Verwijderen",
-    "move_claude_tooltip": "Sleep om Claude naar de andere kant te verplaatsen"
+    "move_claude_tooltip": "Sleep om Claude naar de andere kant te verplaatsen",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Opdrachten en bestanden zoeken…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Projectbalk tonen of verbergen",
     "theme": "Thema",
-    "projects": "Projecten"
+    "projects": "Projecten",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

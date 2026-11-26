@@ -166,26 +166,32 @@ export function TitleBar({
         className="flex h-full items-center gap-1 px-2"
         style={{ width: 'env(titlebar-area-width, 100%)' }}
       >
-        {/* Marca do app no canto (área de arrastar: não é botão). */}
-        <span
-          aria-hidden="true"
-          className="ml-0.5 mr-1 grid size-5 shrink-0 place-items-center [&_svg]:h-full [&_svg]:w-full"
-          // Cor da marca (a mesma do ícone do app e do favicon do site), não a primary.
-          style={{ color: '#D99748' }}
-          dangerouslySetInnerHTML={{ __html: logoSvg }}
-        />
-        <button
-          type="button"
-          onClick={onToggleRail}
-          title={t('titlebar.toggle_rail')}
-          aria-label={t('titlebar.toggle_rail')}
-          aria-pressed={!railHidden}
-          className={cn(NO_DRAG, iconButton)}
-        >
-          <PanelLeft />
-        </button>
+        {/* Marca do app no canto (área de arrastar: não é botão). Caixa QUADRADA do tamanho
+            dos botões da barra, com o carcará centrado nela: o desenho não é 1:1 (2754×2560),
+            e solto ele ficava mais colado na borda da janela do que no menu (26/11). */}
+        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center">
+          <span
+            className="grid size-[18px] place-items-center [&_svg]:h-full [&_svg]:w-full"
+            // Cor da marca (a mesma do ícone do app e do favicon do site), não a primary.
+            style={{ color: '#D99748' }}
+            dangerouslySetInnerHTML={{ __html: logoSvg }}
+          />
+        </span>
+        {/* Rail recolhido: o único caminho visível pra trazê-lo de volta. Aberto, o
+            comando mora no menu Projetos (pedido de 26/11: botão fixo não era útil). */}
+        {railHidden && (
+          <button
+            type="button"
+            onClick={onToggleRail}
+            title={t('titlebar.show_rail')}
+            aria-label={t('titlebar.show_rail')}
+            className={cn(NO_DRAG, iconButton, 'text-primary-ink')}
+          >
+            <PanelLeft />
+          </button>
+        )}
 
-        <nav className="ml-1 flex items-center gap-0.5" role="menubar">
+        <nav className="flex items-center gap-0.5" role="menubar">
           {menu(
             'projects',
             t('titlebar.projects'),
@@ -200,6 +206,9 @@ export function TitleBar({
                 {t('rail.add_remote')}
               </MenuItem>
               <div className="my-1 border-t" />
+              <MenuItem icon={PanelLeft} onClick={run(onToggleRail)}>
+                {railHidden ? t('titlebar.show_rail') : t('titlebar.hide_rail')}
+              </MenuItem>
               <MenuItem
                 icon={SquareTerminal}
                 checked={terminalOpen}

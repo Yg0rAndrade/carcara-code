@@ -99,7 +99,10 @@
     "remove_project_message": "¿Quitar \"{name}\" de la lista? El proyecto en el disco NO se elimina.",
     "cancel_button": "Cancelar",
     "remove_button": "Quitar",
-    "move_claude_tooltip": "Arrastra para mover Claude al otro lado"
+    "move_claude_tooltip": "Arrastra para mover Claude al otro lado",
+    "width_phone": "móvil",
+    "width_tablet": "tableta",
+    "width_desktop": "escritorio"
   },
   "palette": {
     "search_placeholder": "Buscar comandos y archivos…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Mostrar u ocultar la barra de proyectos",
     "theme": "Tema",
-    "projects": "Proyectos"
+    "projects": "Proyectos",
+    "hide_rail": "Contraer barra lateral",
+    "show_rail": "Mostrar barra lateral"
   }
 }

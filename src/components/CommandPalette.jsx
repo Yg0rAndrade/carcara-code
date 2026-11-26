@@ -128,9 +128,10 @@ export function CommandPalette({ open, onClose, commands, activePath, onOpenFile
 
   return (
     <div
-      // Desce do topo, colada na barra de título (como o Quick Open do VS Code), em vez de
-      // surgir no meio da tela.
-      className="fixed inset-x-0 bottom-0 top-[var(--titlebar-h,0px)] z-[70] flex items-start justify-center bg-black/15 pt-1.5"
+      // Modal centrado, um pouco acima do meio. Colada na barra de título ela parecia o
+      // dropdown da busca que ficava no meio da barra e saiu (pedido de 26/11); quem abre
+      // agora é a lupa do rail ou o Ctrl+K.
+      className="fixed inset-x-0 bottom-0 top-[var(--titlebar-h,0px)] z-[70] flex items-start justify-center bg-black/30 px-4 pt-[12vh]"
       onMouseDown={onClose}
     >
       <div

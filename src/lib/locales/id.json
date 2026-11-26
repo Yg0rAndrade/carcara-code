@@ -99,7 +99,10 @@
     "remove_project_message": "Hapus \"{name}\" dari daftar? Proyek di disk TIDAK dihapus.",
     "cancel_button": "Batal",
     "remove_button": "Hapus",
-    "move_claude_tooltip": "Seret untuk memindahkan Claude ke sisi lain"
+    "move_claude_tooltip": "Seret untuk memindahkan Claude ke sisi lain",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Cari perintah dan file…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Tampilkan atau sembunyikan bilah proyek",
     "theme": "Tema",
-    "projects": "Proyek"
+    "projects": "Proyek",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

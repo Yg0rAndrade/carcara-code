@@ -1070,16 +1070,23 @@ export function PreviewPanel({
   // Motor 'view': o host do DevTools é uma WebContentsView NOVA a cada encaixe (a doc do
   // setDevToolsWebContents pede um host que nunca navegou). Motor 'webview': o <webview>
   // about:blank fixo de sempre (criado no efeito mais abaixo).
+  // Site (webContentsId) a que o host atual está encaixado: o efeito de re-encaixe roda
+  // também quando só a identidade do `active` muda (reload da lista), e recriar o host aí
+  // fazia o DevTools piscar e perder o estado.
+  const dockedForRef = useRef(null);
   const closeDevtoolsHost = () => {
     const h = devtoolsRef.current;
     if (h && h.kind === 'view') {
       h.destroy();
       devtoolsRef.current = null;
     }
+    dockedForRef.current = null;
   };
   const dockDevtools = useCallback(() => {
     const pv = active && activeWebviewOf(active.path);
     if (!pv) return;
+    const pvId = pv.getWebContentsId();
+    if (pv.kind === 'view' && devtoolsRef.current && dockedForRef.current === pvId) return;
     if (pv.kind === 'view') {
       closeDevtoolsHost();
       try {
@@ -1097,7 +1104,8 @@ export function PreviewPanel({
     }
     if (devtoolsRef.current) {
       try {
-        window.api.dockDevTools(pv.getWebContentsId(), devtoolsRef.current.getWebContentsId());
+        window.api.dockDevTools(pvId, devtoolsRef.current.getWebContentsId());
+        dockedForRef.current = pvId;
       } catch {}
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1115,8 +1123,9 @@ export function PreviewPanel({
       closeDevtoolsHost();
       setDevtoolsOpen(false);
     } else {
+      // O encaixe fica SÓ no efeito de [devtoolsOpen] lá embaixo. Encaixar aqui também
+      // fazia dois docks por abertura, e o 2º deixava o DevTools em branco.
       setDevtoolsOpen(true);
-      requestAnimationFrame(() => requestAnimationFrame(dockDevtools));
     }
   }, [active, devtoolsOpen, dockDevtools]);
   toggleDevtoolsRef.current = toggleDevtools;
@@ -1242,8 +1251,17 @@ export function PreviewPanel({
   }, [inPreview, remote, mode, active]);
 
   // Se trocar de projeto OU de aba com o DevTools aberto, re-encaixa no webview atual.
+  // Dois quadros: o slot do DevTools só tem largura depois que o React pinta o painel.
   useEffect(() => {
-    if (devtoolsOpen) requestAnimationFrame(dockDevtools);
+    if (!devtoolsOpen) return undefined;
+    let r2 = 0;
+    const r1 = requestAnimationFrame(() => {
+      r2 = requestAnimationFrame(dockDevtools);
+    });
+    return () => {
+      cancelAnimationFrame(r1);
+      cancelAnimationFrame(r2);
+    };
   }, [active, devtoolsOpen, dockDevtools, tabBar.activeId]);
 
   // ---- Estado de UI por projeto (aba ativa, terminal, DevTools) ----
@@ -1286,7 +1304,8 @@ export function PreviewPanel({
           tab.webview.layout(panelBox(), viewportRef.current, customRef.current, {
             expanded: safariRef.current,
           });
-        tab.webview.show(show && !(freeze && tab.webview.kind === 'view'));
+        const hideView = (freeze || occluded === 'full') && tab.webview.kind === 'view';
+        tab.webview.show(show && !hideView);
         // Recuperação: SÓ re-aponta se o webview está em branco (a navegação inicial
         // falhou no build empacotado). Nunca recarrega uma página já carregada. E as
         // deps são [tabBar.activeId] (troca de aba), NÃO o tabBar inteiro: senão o
@@ -1305,7 +1324,7 @@ export function PreviewPanel({
         }
       }
     }
-  }, [view, mode, active, tabBar.activeId, freeze]);
+  }, [view, mode, active, tabBar.activeId, freeze, occluded]);
 
   // ---- Motor 'view' (WebContentsView) ----
   // A view não acompanha o layout do DOM sozinha. A cada quadro re-encaixa a aba à mostra (e
@@ -1358,10 +1377,12 @@ export function PreviewPanel({
         return out;
       },
       ownRoots: () => [containerRef.current, devtoolsHostRef.current],
-      onChange: (covered, info) => {
+      onChange: (covered, info, full) => {
         // Vai pro log do main (console-message ≥ warn): diagnóstico de "o Preview sumiu".
         if (covered) console.warn('[preview] coberto — view vira foto:', info);
-        setOccluded(covered);
+        // 'full': tela do app por cima de tudo → esconde já, sem foto. 'partial': menu/
+        // toast/arraste → foto no lugar (a parte do site que aparece continua igual).
+        setOccluded(covered ? (full ? 'full' : 'partial') : false);
       },
     });
     return () => {
@@ -1374,7 +1395,7 @@ export function PreviewPanel({
   // Coberto → fotografa a view e SÓ DEPOIS a esconde (view escondida não fotografa).
   // Descoberto → solta a foto e a view volta (efeito de mostrar/esconder acima).
   useEffect(() => {
-    if (!occluded) {
+    if (!occluded || occluded === 'full') {
       setFreeze(null);
       return undefined;
     }
@@ -2538,7 +2559,7 @@ export function PreviewPanel({
               <ShellView
                 activeProject={active?.path || null}
                 visible={termOpen}
-                onOpenUrl={navigateTo}
+                onOpenUrl={(u) => openNewTab(activePathRef.current, u)}
                 runRequest={runRequest}
               />
             </LazyPanel>

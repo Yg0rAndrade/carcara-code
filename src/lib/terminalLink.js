@@ -19,3 +19,14 @@ export function routeTerminalLink(uri) {
   if (/^mailto:\S/i.test(u)) return 'external';
   return 'deny';
 }
+
+// Abre um link clicado em QUALQUER terminal do app (chat do Claude, terminal livre do
+// Preview): http(s) vira aba nova no Preview, mailto vai pro SO, o resto é ignorado. Um
+// lugar só, pra os terminais não divergirem (o livre chegou a exigir Ctrl+clique e
+// trocar a página da aba atual, 26/11).
+export function activateTerminalLink(uri, { openTab, openExternal }) {
+  const route = routeTerminalLink(uri);
+  if (route === 'tab') openTab?.(uri.trim());
+  else if (route === 'external') openExternal?.(uri.trim());
+  return route;
+}

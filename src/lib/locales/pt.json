@@ -99,7 +99,10 @@
     "remove_project_message": "Remover \"{name}\" da lista? O projeto no disco NÃO é apagado.",
     "cancel_button": "Cancelar",
     "remove_button": "Remover",
-    "move_claude_tooltip": "Arraste para mover o Claude de lado"
+    "move_claude_tooltip": "Arraste para mover o Claude de lado",
+    "width_phone": "celular",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Buscar comandos e arquivos…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Mostrar ou esconder a barra de projetos",
     "theme": "Tema",
-    "projects": "Projetos"
+    "projects": "Projetos",
+    "hide_rail": "Recolher barra lateral",
+    "show_rail": "Mostrar barra lateral"
   }
 }

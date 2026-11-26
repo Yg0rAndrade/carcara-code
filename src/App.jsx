@@ -47,6 +47,8 @@ import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 import { Toaster } from './components/ui/toaster.jsx';
 import { toast } from './lib/toast';
 import { cn } from './lib/utils';
+import { useElementWidth } from './lib/useElementWidth.js';
+import { SplitWidthBadge } from './components/SplitWidthBadge.jsx';
 import { useTheme } from './lib/theme.jsx';
 import { colorFor, initials } from './lib/projectColor';
 import { useT } from './lib/i18n';
@@ -138,6 +140,15 @@ export default function App() {
   // react-resizable-panels lembra o tamanho anterior e expand() restaura).
   const previewPanelRef = useRef(null);
   const [previewCollapsed, setPreviewCollapsed] = useState(false);
+  // Arraste da divisória chat/Preview em curso (mostra a largura sobre o Preview).
+  const [splitDragging, setSplitDragging] = useState(false);
+  // Mínimos dos painéis em PX (o react-resizable-panels só aceita %). Em % fixo, janela
+  // estreita espremia o chat até quebrar e janela larga travava um mínimo enorme.
+  const splitWidth = useElementWidth('[data-panel-group-id="main-split"]');
+  const minPct = (px, fallback) =>
+    splitWidth ? Math.min(45, Math.max(8, (px / splitWidth) * 100)) : fallback;
+  const chatMinPct = minPct(320, 22);
+  const previewMinPct = minPct(340, 28);
   const togglePreview = () => {
     const panel = previewPanelRef.current;
     if (!panel) return;
@@ -263,15 +274,6 @@ export default function App() {
   const claudeLeft = eff.claudeSide === 'left';
   const railFirst = eff.railSide === 'left';
   // Posição da "bolinha" de reabrir o chat: colada na borda EXTERNA do chat.
-  const expandStyle = claudeLeft
-    ? { left: Math.max(0, (railFirst ? shownRailWidth : 0) - 14) }
-    : { right: Math.max(0, (railFirst ? 0 : shownRailWidth) - 14) };
-  // Espelho do expandStyle pra a bolinha de reabrir o Preview, que fica na borda
-  // EXTERNA oposta (o Preview vive do lado contrário ao chat).
-  const expandStylePreview = claudeLeft
-    ? { right: Math.max(0, (railFirst ? 0 : shownRailWidth) - 14) }
-    : { left: Math.max(0, (railFirst ? shownRailWidth : 0) - 14) };
-
   // Arrastar o painel do Claude (por projeto) ou o rail (global) de lado. NÃO usamos
   // HTML5 drag-and-drop: no Electron ele não inicia de forma confiável num "punho" só
   // com ícone e não entrega dragover/drop por cima do webview do Preview. Em vez disso,
@@ -831,7 +833,7 @@ export default function App() {
       id="chat"
       order={claudeLeft ? 1 : 2}
       defaultSize={34}
-      minSize={22}
+      minSize={chatMinPct}
       collapsible
       collapsedSize={0}
       onCollapse={() => setChatCollapsed(true)}
@@ -896,52 +898,80 @@ export default function App() {
     </ResizablePanel>
   );
 
-  // Bolinhas e alça da divisória ficam INTEIRAS do lado do chat, rentes à linha (antes eram
-  // centradas nela, metade sobre o Preview). O site do Preview é uma WebContentsView, que
-  // desenha por cima de todo o DOM: a metade sobre ele sumiria, e a oclusão (que esconde a
-  // view quando algo do app a cobre) acharia o Preview coberto o tempo todo.
-  const towardChat = claudeLeft ? '-translate-x-full' : 'translate-x-0';
-  const dividerBtn = `absolute left-1/2 z-20 flex h-7 w-7 ${towardChat} -translate-y-1/2 items-center justify-center rounded-full border bg-card text-muted-foreground shadow-md transition-colors hover:bg-muted hover:text-foreground`;
+  // Aba da divisória: UMA peça colada na linha (lado reto na divisória, cantos redondos
+  // pro lado do chat) com ‹ recolher chat, ⠿ arrastar e › recolher Preview. Fica INTEIRA do
+  // lado do chat: o site do Preview é uma WebContentsView, que desenha por cima de todo o
+  // DOM — o que passasse pra lá sumiria, e a oclusão acharia o Preview coberto pra sempre.
+  // Só existe com os dois painéis abertos; recolhido, quem reabre é a EdgeStrip.
+  const tabBtn =
+    'grid h-6 w-5 place-items-center rounded-md transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-3.5';
   const handleEl = (
-    // Alça ⠿ só com os dois painéis abertos: com um recolhido ela cai sobre o site e a
-    // oclusão escondia o Preview pra sempre (foto presa, F12 morto, tela branca).
-    <ResizableHandle
-      key="handle"
-      withHandle={!chatCollapsed && !previewCollapsed}
-      gripClassName={towardChat}
-    >
+    <ResizableHandle key="handle" onDragging={setSplitDragging}>
       {!chatCollapsed && !previewCollapsed && (
-        <>
+        <div
+          className={cn(
+            'absolute top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-0.5 border bg-card px-0.5 py-1 text-muted-foreground shadow-sm',
+            claudeLeft ? 'right-0 rounded-l-lg border-r-0' : 'left-0 rounded-r-lg border-l-0',
+          )}
+        >
           <button
             type="button"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={toggleChat}
             title={t('app.collapse_chat_tooltip')}
-            className={cn(dividerBtn, 'top-1/3')}
+            aria-label={t('app.collapse_chat_tooltip')}
+            className={tabBtn}
           >
-            {claudeLeft ? (
-              <ChevronLeft className="h-4 w-4" />
-            ) : (
-              <ChevronRight className="h-4 w-4" />
-            )}
+            {claudeLeft ? <ChevronLeft /> : <ChevronRight />}
           </button>
+          <span className="grid h-5 w-5 cursor-col-resize place-items-center [&_svg]:size-3">
+            <GripVertical />
+          </span>
           <button
             type="button"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={togglePreview}
             title={t('app.collapse_preview_tooltip')}
-            className={cn(dividerBtn, 'top-2/3')}
+            aria-label={t('app.collapse_preview_tooltip')}
+            className={tabBtn}
           >
-            {claudeLeft ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
+            {claudeLeft ? <ChevronRight /> : <ChevronLeft />}
           </button>
-        </>
+        </div>
       )}
     </ResizableHandle>
   );
+
+  // Faixa de reabrir um painel recolhido: coluna fina e INTEIRA na borda (fora da área do
+  // site, então nada fica escondido sob a view). A seta aponta pra dentro da tela.
+  const edgeStrip = (side, label, onClick) => (
+    <button
+      type="button"
+      onClick={onClick}
+      title={label}
+      aria-label={label}
+      className={cn(
+        // Seta a 1/3 da altura: no meio ela batia na alça de largura do rail (⠿), que fica
+        // colada nesta faixa quando o chat recolhido é o do lado do rail.
+        'group flex w-5 shrink-0 items-start justify-center bg-card pt-[30vh] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+        side === 'left' ? 'border-r' : 'border-l',
+      )}
+    >
+      <span className="grid h-12 w-4 place-items-center rounded-md border bg-background shadow-sm transition-colors group-hover:border-primary/60 [&_svg]:size-3.5">
+        {side === 'left' ? <ChevronRight /> : <ChevronLeft />}
+      </span>
+    </button>
+  );
+  const chatStrip = (side) =>
+    edgeStrip(side, t('app.expand_chat_tooltip'), () => chatPanelRef.current?.expand());
+  const previewStrip = (side) =>
+    edgeStrip(side, t('app.expand_preview_tooltip'), () => previewPanelRef.current?.expand());
+  const leftStrip = claudeLeft
+    ? chatCollapsed && chatStrip('left')
+    : previewCollapsed && previewStrip('left');
+  const rightStrip = claudeLeft
+    ? previewCollapsed && previewStrip('right')
+    : chatCollapsed && chatStrip('right');
 
   const previewPanel = (
     <ResizablePanel
@@ -949,13 +979,14 @@ export default function App() {
       ref={previewPanelRef}
       id="preview"
       order={claudeLeft ? 2 : 1}
-      minSize={28}
+      minSize={previewMinPct}
       collapsible
       collapsedSize={0}
       onCollapse={() => setPreviewCollapsed(true)}
       onExpand={() => setPreviewCollapsed(false)}
-      className="flex flex-col"
+      className="relative flex flex-col"
     >
+      {splitDragging && <SplitWidthBadge />}
       <ErrorBoundary label="Preview">
         <PreviewPanel
           active={active}
@@ -993,7 +1024,8 @@ export default function App() {
             {barEl}
           </>
         )}
-        <ResizablePanelGroup direction="horizontal" className="flex-1">
+        {leftStrip}
+        <ResizablePanelGroup id="main-split" direction="horizontal" className="flex-1">
           {claudeLeft ? (
             <>
               {chatPanel}
@@ -1008,6 +1040,7 @@ export default function App() {
             </>
           )}
         </ResizablePanelGroup>
+        {rightStrip}
         {!railFirst && !railHidden && (
           <>
             {barEl}
@@ -1038,46 +1071,6 @@ export default function App() {
               </div>
             </div>
           </div>
-        )}
-
-        {/* Bolinha de reabrir o chat: colada na borda externa do chat (segue o lado). */}
-        {chatCollapsed && (
-          <button
-            type="button"
-            onClick={() => chatPanelRef.current?.expand()}
-            style={expandStyle}
-            // Metade dela fica sobre o site: sem isto a oclusão achava o Preview coberto
-            // o tempo todo (view escondida, foto presa). A metade sobre o site fica por
-            // baixo da view; a do lado do rail continua visível e clicável.
-            data-preview-passthrough
-            title={t('app.expand_chat_tooltip')}
-            className="absolute top-1/3 z-40 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border bg-card text-muted-foreground shadow-md transition-colors hover:bg-muted hover:text-foreground"
-          >
-            {claudeLeft ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </button>
-        )}
-
-        {/* Bolinha de reabrir o Preview: borda externa oposta (segue o lado). Fica em
-          top-2/3 pra casar com o botão que a recolheu (a bolinha DE BAIXO da divisória),
-          espelhando a bolinha do chat que reabre em top-1/3. */}
-        {previewCollapsed && (
-          <button
-            type="button"
-            onClick={() => previewPanelRef.current?.expand()}
-            style={expandStylePreview}
-            title={t('app.expand_preview_tooltip')}
-            className="absolute top-2/3 z-40 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border bg-card text-muted-foreground shadow-md transition-colors hover:bg-muted hover:text-foreground"
-          >
-            {claudeLeft ? (
-              <ChevronLeft className="h-4 w-4" />
-            ) : (
-              <ChevronRight className="h-4 w-4" />
-            )}
-          </button>
         )}
 
         {!pillDismissed && (

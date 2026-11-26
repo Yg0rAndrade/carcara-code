@@ -546,6 +546,13 @@ function attachBrowserChrome(contents) {
       {
         label: tn('ctx_inspect'),
         click: () => {
+          // DevTools já aberto neste site: só aponta o elemento (o toggle FECHAVA o painel).
+          if (docked && docked.previewId === contents.id) {
+            try {
+              contents.inspectElement(params.x, params.y);
+            } catch {}
+            return;
+          }
           lastInspect = { x: params.x, y: params.y };
           safeSend('devtools:toggle');
         },
@@ -646,11 +653,28 @@ registerPreviewViewIpc(ipcMain, previewViews);
 // O host é uma WebContentsView NOVA a cada abertura (motor 'view') ou um <webview>
 // about:blank (motor 'webview'): nos dois casos chega aqui como webContentsId.
 let lastInspect = null;
+// Quem está com o DevTools encaixado agora ({ previewId, devtoolsId }). Com host próprio o
+// isDevToolsOpened() não é confiável, então o estado mora aqui.
+let docked = null;
 ipcMain.on('devtools:dock', (_e, { previewId, devtoolsId }) => {
   try {
     const target = webContents.fromId(previewId);
     const host = webContents.fromId(devtoolsId);
     if (!target || !host) return;
+    if (docked && docked.previewId === previewId && docked.devtoolsId === devtoolsId) return;
+    // Re-encaixe (troca de aba/projeto ou pedido repetido): FECHA antes. Com o DevTools
+    // já aberto o Chromium ignora o setDevToolsWebContents e o host novo fica em branco
+    // (a "janela DevTools branca" de 26/11). O alvo anterior também fecha, senão fica
+    // preso num host que o renderer já destruiu.
+    if (docked && docked.previewId !== previewId) {
+      const prev = webContents.fromId(docked.previewId);
+      try {
+        if (prev && !prev.isDestroyed()) prev.closeDevTools();
+      } catch {}
+    }
+    try {
+      target.closeDevTools();
+    } catch {}
     target.setDevToolsWebContents(host);
     // O DevTools embutido não convive com o webContents.debugger da emulação de toque:
     // solta antes de abrir (reata sozinho no 'devtools-closed' se ainda estiver em
@@ -659,6 +683,10 @@ ipcMain.on('devtools:dock', (_e, { previewId, devtoolsId }) => {
       if (target.debugger.isAttached()) target.debugger.detach();
     } catch {}
     target.openDevTools();
+    docked = { previewId, devtoolsId };
+    host.once('destroyed', () => {
+      if (docked && docked.devtoolsId === devtoolsId) docked = null;
+    });
     host.focus();
     if (lastInspect) {
       try {
@@ -671,8 +699,9 @@ ipcMain.on('devtools:dock', (_e, { previewId, devtoolsId }) => {
 ipcMain.on('devtools:undock', (_e, { previewId }) => {
   try {
     const t = webContents.fromId(previewId);
-    if (t && t.isDevToolsOpened()) t.closeDevTools();
+    if (t && !t.isDestroyed()) t.closeDevTools();
   } catch {}
+  if (docked && docked.previewId === previewId) docked = null;
 });
 
 // ---------- Modo celular/tablet no preview (telas de toque não têm hover) ----------

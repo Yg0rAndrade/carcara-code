@@ -99,7 +99,10 @@
     "remove_project_message": "将“{name}”从列表移除？磁盘上的项目不会被删除。",
     "cancel_button": "取消",
     "remove_button": "移除",
-    "move_claude_tooltip": "拖动可将 Claude 移到另一侧"
+    "move_claude_tooltip": "拖动可将 Claude 移到另一侧",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "搜索命令和文件…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "显示或隐藏项目栏",
     "theme": "主题",
-    "projects": "项目"
+    "projects": "项目",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

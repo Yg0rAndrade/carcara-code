@@ -99,7 +99,10 @@
     "remove_project_message": "Убрать «{name}» из списка? Проект на диске НЕ удаляется.",
     "cancel_button": "Отмена",
     "remove_button": "Убрать",
-    "move_claude_tooltip": "Перетащите, чтобы переместить Claude на другую сторону"
+    "move_claude_tooltip": "Перетащите, чтобы переместить Claude на другую сторону",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Поиск команд и файлов…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Показать или скрыть панель проектов",
     "theme": "Тема",
-    "projects": "Проекты"
+    "projects": "Проекты",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

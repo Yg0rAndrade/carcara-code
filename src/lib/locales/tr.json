@@ -99,7 +99,10 @@
     "remove_project_message": "\"{name}\" listeden kaldırılsın mı? Diskteki proje SİLİNMEZ.",
     "cancel_button": "İptal",
     "remove_button": "Kaldır",
-    "move_claude_tooltip": "Claude'u diğer tarafa taşımak için sürükle"
+    "move_claude_tooltip": "Claude'u diğer tarafa taşımak için sürükle",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Komutları ve dosyaları ara…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Proje çubuğunu göster veya gizle",
     "theme": "Tema",
-    "projects": "Projeler"
+    "projects": "Projeler",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

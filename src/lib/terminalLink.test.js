@@ -27,3 +27,17 @@ describe('routeTerminalLink', () => {
     }
   });
 });
+
+describe('activateTerminalLink', () => {
+  it('http vira aba, mailto vai pro SO, file é ignorado', async () => {
+    const { activateTerminalLink } = await import('./terminalLink.js');
+    const tabs = [];
+    const ext = [];
+    const h = { openTab: (u) => tabs.push(u), openExternal: (u) => ext.push(u) };
+    expect(activateTerminalLink(' http://localhost:5173/ ', h)).toBe('tab');
+    expect(activateTerminalLink('mailto:a@b.c', h)).toBe('external');
+    expect(activateTerminalLink('file:///C:/x', h)).toBe('deny');
+    expect(tabs).toEqual(['http://localhost:5173/']);
+    expect(ext).toEqual(['mailto:a@b.c']);
+  });
+});

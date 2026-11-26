@@ -99,7 +99,10 @@
     "remove_project_message": "Remove \"{name}\" from the list? The project on disk is NOT deleted.",
     "cancel_button": "Cancel",
     "remove_button": "Remove",
-    "move_claude_tooltip": "Drag to move Claude to the other side"
+    "move_claude_tooltip": "Drag to move Claude to the other side",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Search commands and files…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Show or hide the project bar",
     "theme": "Theme",
-    "projects": "Projects"
+    "projects": "Projects",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

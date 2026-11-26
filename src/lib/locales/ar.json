@@ -99,7 +99,10 @@
     "remove_project_message": "إزالة \"{name}\" من القائمة؟ لن يُحذف المشروع من القرص.",
     "cancel_button": "إلغاء",
     "remove_button": "إزالة",
-    "move_claude_tooltip": "اسحب لنقل Claude إلى الجهة الأخرى"
+    "move_claude_tooltip": "اسحب لنقل Claude إلى الجهة الأخرى",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "ابحث في الأوامر والملفات…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "إظهار شريط المشاريع أو إخفاؤه",
     "theme": "السمة",
-    "projects": "المشاريع"
+    "projects": "المشاريع",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

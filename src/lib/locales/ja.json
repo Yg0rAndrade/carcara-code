@@ -99,7 +99,10 @@
     "remove_project_message": "\"{name}\" をリストから削除しますか？ ディスク上のプロジェクトは削除されません。",
     "cancel_button": "キャンセル",
     "remove_button": "削除",
-    "move_claude_tooltip": "ドラッグして Claude を反対側へ移動"
+    "move_claude_tooltip": "ドラッグして Claude を反対側へ移動",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "コマンドとファイルを検索…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "プロジェクトバーの表示/非表示",
     "theme": "テーマ",
-    "projects": "プロジェクト"
+    "projects": "プロジェクト",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

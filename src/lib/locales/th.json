@@ -99,7 +99,10 @@
     "remove_project_message": "ลบ \"{name}\" ออกจากรายการหรือไม่ โปรเจกต์บนดิสก์จะไม่ถูกลบ",
     "cancel_button": "ยกเลิก",
     "remove_button": "ลบ",
-    "move_claude_tooltip": "ลากเพื่อย้าย Claude ไปอีกด้าน"
+    "move_claude_tooltip": "ลากเพื่อย้าย Claude ไปอีกด้าน",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "ค้นหาคำสั่งและไฟล์…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "แสดงหรือซ่อนแถบโปรเจกต์",
     "theme": "ธีม",
-    "projects": "โปรเจกต์"
+    "projects": "โปรเจกต์",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

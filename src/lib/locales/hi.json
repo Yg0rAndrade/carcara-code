@@ -99,7 +99,10 @@
     "remove_project_message": "\"{name}\" को सूची से हटाएँ? डिस्क पर मौजूद प्रोजेक्ट हटाया नहीं जाता।",
     "cancel_button": "रद्द करें",
     "remove_button": "हटाएँ",
-    "move_claude_tooltip": "Claude को दूसरी ओर ले जाने के लिए खींचें"
+    "move_claude_tooltip": "Claude को दूसरी ओर ले जाने के लिए खींचें",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "कमांड और फ़ाइलें खोजें…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "प्रोजेक्ट बार दिखाएँ या छिपाएँ",
     "theme": "थीम",
-    "projects": "प्रोजेक्ट"
+    "projects": "प्रोजेक्ट",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

@@ -99,7 +99,10 @@
     "remove_project_message": "\"{name}\" aus der Liste entfernen? Das Projekt auf der Festplatte wird NICHT gelöscht.",
     "cancel_button": "Abbrechen",
     "remove_button": "Entfernen",
-    "move_claude_tooltip": "Ziehen, um Claude auf die andere Seite zu verschieben"
+    "move_claude_tooltip": "Ziehen, um Claude auf die andere Seite zu verschieben",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Befehle und Dateien suchen…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Projektleiste ein- oder ausblenden",
     "theme": "Design",
-    "projects": "Projekte"
+    "projects": "Projekte",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

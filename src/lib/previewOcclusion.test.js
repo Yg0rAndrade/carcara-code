@@ -34,3 +34,27 @@ describe('isCovered', () => {
     expect(isCovered(pts, () => null, isOwn)).toBe(false);
   });
 });
+
+describe('isFullyCovered', () => {
+  const rect = { x: 0, y: 0, width: 100, height: 100 };
+  const own = (el) => el === 'own';
+  it('tela cheia por cima → coberta inteira', async () => {
+    const { isFullyCovered } = await import('./previewOcclusion.js');
+    expect(isFullyCovered(rect, () => 'modal', own)).toBe(true);
+  });
+  it('fundo translúcido por cima de tudo → não é inteira (precisa da foto)', async () => {
+    const { isFullyCovered } = await import('./previewOcclusion.js');
+    expect(
+      isFullyCovered(
+        rect,
+        () => 'backdrop',
+        own,
+        () => false,
+      ),
+    ).toBe(false);
+  });
+  it('menu num canto só → não é inteira', async () => {
+    const { isFullyCovered } = await import('./previewOcclusion.js');
+    expect(isFullyCovered(rect, (x, y) => (x < 20 && y < 20 ? 'menu' : 'own'), own)).toBe(false);
+  });
+});

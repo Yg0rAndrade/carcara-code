@@ -3,6 +3,7 @@ import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import { WebglAddon } from '@xterm/addon-webgl';
 import { WebLinksAddon } from '@xterm/addon-web-links';
+import { activateTerminalLink } from '@/lib/terminalLink.js';
 import '@xterm/xterm/css/xterm.css';
 import { Plus, X } from 'lucide-react';
 import { useTheme } from '@/lib/theme.jsx';
@@ -178,16 +179,22 @@ export function ShellView({ activeProject, visible, onOpenUrl, runRequest }) {
     el.style.padding = '8px 4px 8px 10px';
     container.appendChild(el);
 
-    const term = new Terminal(baseTerminalOptions(themeRef.current));
+    // Links: mesma regra do terminal do chat (aba NOVA no Preview, mailto pro SO). O
+    // linkHandler cobre os hiperlinks OSC 8 (sem ele o xterm faz confirm() + janela
+    // nativa); o WebLinksAddon, as URLs em texto puro. Clique simples basta: o xterm só
+    // ativa o link num clique sem arraste, então selecionar texto continua funcionando.
+    const openLink = (_e, uri) =>
+      activateTerminalLink(uri, {
+        openTab: (u) => onOpenUrlRef.current?.(u),
+        openExternal: (u) => window.api.openExternal(u),
+      });
+    const term = new Terminal({
+      ...baseTerminalOptions(themeRef.current),
+      linkHandler: { activate: openLink },
+    });
     const fit = new FitAddon();
     term.loadAddon(fit);
-    // Links clicáveis: Ctrl/Cmd+clique abre a URL no preview do Carcará; clique
-    // simples é ignorado pra não atrapalhar a seleção de texto.
-    term.loadAddon(
-      new WebLinksAddon((event, uri) => {
-        if (event.ctrlKey || event.metaKey) onOpenUrlRef.current?.(uri);
-      }),
-    );
+    term.loadAddon(new WebLinksAddon(openLink));
     attachCopyPaste(term);
 
     term.open(el);

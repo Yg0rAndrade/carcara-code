@@ -99,7 +99,10 @@
     "remove_project_message": "\"{name}\"을(를) 목록에서 제거할까요? 디스크의 프로젝트는 삭제되지 않습니다.",
     "cancel_button": "취소",
     "remove_button": "제거",
-    "move_claude_tooltip": "드래그하여 Claude를 반대쪽으로 옮기세요"
+    "move_claude_tooltip": "드래그하여 Claude를 반대쪽으로 옮기세요",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "명령과 파일 검색…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "프로젝트 바 표시/숨기기",
     "theme": "테마",
-    "projects": "프로젝트"
+    "projects": "프로젝트",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

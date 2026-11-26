@@ -588,7 +588,8 @@ export function Rail({
         <button
           onClick={onSearch}
           title={t('rail.search_tooltip')}
-          className="flex h-[42px] w-[42px] items-center justify-center rounded-full border bg-secondary text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground [&_svg]:size-[18px]"
+          aria-label={t('rail.search_tooltip')}
+          className="flex h-[42px] w-[42px] items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-[18px]"
         >
           <SearchIcon size={18} />
         </button>

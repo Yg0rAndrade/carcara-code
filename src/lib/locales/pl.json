@@ -99,7 +99,10 @@
     "remove_project_message": "Usunąć \"{name}\" z listy? Projekt na dysku NIE zostanie usunięty.",
     "cancel_button": "Anuluj",
     "remove_button": "Usuń",
-    "move_claude_tooltip": "Przeciągnij, aby przenieść Claude na drugą stronę"
+    "move_claude_tooltip": "Przeciągnij, aby przenieść Claude na drugą stronę",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Szukaj poleceń i plików…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Pokaż lub ukryj pasek projektów",
     "theme": "Motyw",
-    "projects": "Projekty"
+    "projects": "Projekty",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

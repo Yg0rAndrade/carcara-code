@@ -261,6 +261,26 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
       const r2 = await site.ev(RAF_EXPR);
       await okd(r2 && r2.raf > 20, 'volta animando', r2);
 
+      // tela OPACA do app por cima (Configurações): a view some na hora, sem esperar a
+      // foto. Antes o site ficava ~1 s desenhado por cima das Configurações (26/11).
+      await app.ev(
+        `(()=>{const d=document.createElement('div');d.id='__opaque';d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgb(250,250,250)';document.body.appendChild(d)})()`,
+      );
+      const t0 = Date.now();
+      const hidFast = await until(
+        async () => (await site.ev(`document.visibilityState`)) === 'hidden',
+        3000,
+        20,
+      );
+      const ms = Date.now() - t0;
+      await okd(hidFast && ms < 400, 'tela opaca por cima → view some sem esperar foto', { ms });
+      await okd(
+        !(await app.ev(`!!document.querySelector('img[src^="data:image"]')`)),
+        'tela opaca não tira foto',
+      );
+      await app.ev(`document.getElementById('__opaque').remove()`);
+      await until(async () => (await site.ev(`document.visibilityState`)) === 'visible');
+
       // menu de verdade (câmera)
       await app.ev(
         `(()=>{const c=[...document.querySelectorAll('div')].find(d=>d.className.startsWith('absolute inset-0')&&d.parentElement&&d.parentElement.className.includes('isolate'));const L=c.getBoundingClientRect().left;return [...document.querySelectorAll('[aria-haspopup="menu"]')].find(b=>b.getBoundingClientRect().left>L)})().click()`,

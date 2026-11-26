@@ -99,7 +99,10 @@
     "remove_project_message": "Xóa \"{name}\" khỏi danh sách? Dự án trên ổ đĩa sẽ KHÔNG bị xóa.",
     "cancel_button": "Hủy",
     "remove_button": "Xóa",
-    "move_claude_tooltip": "Kéo để chuyển Claude sang phía bên kia"
+    "move_claude_tooltip": "Kéo để chuyển Claude sang phía bên kia",
+    "width_phone": "phone",
+    "width_tablet": "tablet",
+    "width_desktop": "desktop"
   },
   "palette": {
     "search_placeholder": "Tìm lệnh và tệp…",
@@ -1001,6 +1004,8 @@
   "titlebar": {
     "toggle_rail": "Hiện hoặc ẩn thanh dự án",
     "theme": "Giao diện",
-    "projects": "Dự án"
+    "projects": "Dự án",
+    "hide_rail": "Collapse sidebar",
+    "show_rail": "Show sidebar"
   }
 }

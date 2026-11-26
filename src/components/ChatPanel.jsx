@@ -17,7 +17,7 @@ import '@xterm/xterm/css/xterm.css';
 // Paleta compartilhada com o terminal livre (ShellView) e o do Gerenciar IAs.
 import { TERM_THEMES, terminalSurface, followTextScale } from '@/lib/xtermShared';
 import { scaledPx } from '@/lib/textScale';
-import { routeTerminalLink } from '@/lib/terminalLink.js';
+import { activateTerminalLink } from '@/lib/terminalLink.js';
 import { useTheme } from '@/lib/theme.jsx';
 import { useT } from '@/lib/i18n';
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from './ui/resizable.jsx';
@@ -957,11 +957,11 @@ ${sid}`;
       // Hiperlinks OSC 8 da CLI. Sem isto o xterm faz confirm() + window.open e nasce uma
       // janela nativa solta por cima do app. Aqui vira aba nova no preview do projeto.
       linkHandler: {
-        activate: (_e, uri) => {
-          const route = routeTerminalLink(uri);
-          if (route === 'tab') onOpenLinkRef.current?.(uri.trim());
-          else if (route === 'external') window.api.openExternal(uri.trim());
-        },
+        activate: (_e, uri) =>
+          activateTerminalLink(uri, {
+            openTab: (u) => onOpenLinkRef.current?.(u),
+            openExternal: (u) => window.api.openExternal(u),
+          }),
       },
     });
     const fit = new FitAddon();
