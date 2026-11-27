@@ -439,6 +439,23 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
       await click('/Fechar terminal|Close terminal/i');
       await click('/Expandir chat|Expand chat/i');
       await viewOk('chat de volta: site na largura do painel');
+
+      // Preview recolhido: a view some INTEIRA (antes ficava 1px do site na borda) e a
+      // divisória também; quem reabre é o botão no cabeçalho do chat.
+      await click('/Recolher pré-visualização|Collapse preview/i');
+      await sleep(1200);
+      const gone = await site.ev(`document.visibilityState`);
+      const tabV = (await app.ev(`window.api.previewView.inspect()`)).find((v) => v.kind === 'tab');
+      const handleW = await app.ev(
+        `document.querySelector('[data-panel-resize-handle-id]')?.offsetWidth ?? -1`,
+      );
+      await okd(
+        gone === 'hidden' && tabV.visible !== true && handleW === 0,
+        'Preview recolhido: site e divisória somem',
+        { vis: gone, view: tabV.visible, handleW },
+      );
+      await click('/Expandir pré-visualização|Expand preview/i');
+      await viewOk('Preview de volta pelo botão do cabeçalho');
     }
 
     // 7. minimizar / restaurar

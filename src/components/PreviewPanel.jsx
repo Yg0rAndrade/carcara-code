@@ -392,6 +392,12 @@ export function PreviewPanel({
   onTerminalChange,
   onModeChange,
   onNewChatSession,
+  // Painel recolhido (largura 0): a view do site precisa SUMIR — ela desenha por cima do
+  // DOM e ficava 1px aparecendo na borda.
+  collapsed = false,
+  // Botão de reabrir o chat recolhido, no começo ou no fim do cabeçalho (lado do chat).
+  headerLead = null,
+  headerTail = null,
 }) {
   const t = useT();
   const [view, setView] = useState('preview');
@@ -1304,7 +1310,8 @@ export function PreviewPanel({
           tab.webview.layout(panelBox(), viewportRef.current, customRef.current, {
             expanded: safariRef.current,
           });
-        const hideView = (freeze || occluded === 'full') && tab.webview.kind === 'view';
+        const hideView =
+          collapsed || ((freeze || occluded === 'full') && tab.webview.kind === 'view');
         tab.webview.show(show && !hideView);
         // Recuperação: SÓ re-aponta se o webview está em branco (a navegação inicial
         // falhou no build empacotado). Nunca recarrega uma página já carregada. E as
@@ -1324,7 +1331,7 @@ export function PreviewPanel({
         }
       }
     }
-  }, [view, mode, active, tabBar.activeId, freeze, occluded]);
+  }, [view, mode, active, tabBar.activeId, freeze, occluded, collapsed]);
 
   // ---- Motor 'view' (WebContentsView) ----
   // A view não acompanha o layout do DOM sozinha. A cada quadro re-encaixa a aba à mostra (e
@@ -1425,8 +1432,8 @@ export function PreviewPanel({
   // Host do DevTools (motor 'view'): visível com o painel aberto e nada por cima.
   useEffect(() => {
     const dt = devtoolsRef.current;
-    if (dt && dt.kind === 'view') dt.show(devtoolsOpen && showingSite && !occluded);
-  }, [devtoolsOpen, showingSite, occluded, tabBar.activeId]);
+    if (dt && dt.kind === 'view') dt.show(devtoolsOpen && showingSite && !occluded && !collapsed);
+  }, [devtoolsOpen, showingSite, occluded, collapsed, tabBar.activeId]);
 
   // Troca o modo de visualização (desktop/tablet/celular): re-aplica o viewport em
   // todos os webviews (os escondidos não atrapalham) e guarda a preferência.
@@ -2133,6 +2140,7 @@ export function PreviewPanel({
               {flash.text}
             </div>
           )}
+          {headerLead}
           <Tabs value={effView} onValueChange={setView}>
             <TabsList className="h-8 gap-0.5 p-0.5">
               <TabsTrigger
@@ -2285,6 +2293,7 @@ export function PreviewPanel({
           >
             <TerminalIcon />
           </ToolButton>
+          {headerTail}
         </div>
       )}
 

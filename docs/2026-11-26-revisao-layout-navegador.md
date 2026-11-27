@@ -22,3 +22,16 @@ Pedido do Ygor (áudio transcrito, 26/11). Situação de cada ponto:
   novos "tela opaca por cima → view some sem esperar foto" e "o DevTools carregou no host".
 - Arraste da divisória com a largura: conferido por print (camada "640 px tablet").
 - Ainda não visto na tela do Ygor: barra de título nova (o print automático trava com a janela atrás).
+
+## Rodada 2 (27/11): faixas da borda rejeitadas
+
+Feedback: as faixas de reabrir (coluna de 20px na borda) ocupavam espaço e ficavam feias; só
+com o chat, sobrava 1px do site (borda preta) na direita.
+
+- Causa do 1px: o Preview recolhido tem largura 0, mas a view (WebContentsView) continuava
+  ligada, com largura mínima. Agora `PreviewPanel collapsed` esconde a view e o host do DevTools.
+- Faixas removidas. Com um painel recolhido, a divisória some (`hidden`) e o botão de reabrir
+  vai pro **cabeçalho** do painel que ficou, do lado por onde o outro volta (ícones
+  PanelLeftOpen/PanelRightOpen). Sem projeto aberto, o chat recolhido volta sozinho (o Preview
+  não tem cabeçalho nesse caso).
+- Smoke: novo passo "Preview recolhido: site e divisória somem" + reabrir pelo cabeçalho.

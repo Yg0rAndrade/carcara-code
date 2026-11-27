@@ -10,6 +10,8 @@ import {
   Square,
   MessageSquarePlus,
   PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightOpen,
   Eye,
   Code2,
   GitBranch,
@@ -826,6 +828,36 @@ export default function App() {
   );
   const barEl = <ResizeBar onMouseDown={startRailResize} />;
 
+  // Sem projeto o Preview não tem cabeçalho (nem botão de reabrir o chat): devolve o chat.
+  useEffect(() => {
+    if (!active && chatCollapsed) chatPanelRef.current?.expand();
+  }, [active, chatCollapsed]);
+
+  // Reabrir um painel recolhido: botão no cabeçalho do painel que ficou, do lado por onde o
+  // outro volta (ícone de painel abrindo daquele lado). Fica no DOM do cabeçalho, nunca sobre
+  // o site, então não briga com a WebContentsView.
+  const reopenBtn = (label, Icon, onClick) => (
+    <button
+      type="button"
+      onClick={onClick}
+      title={label}
+      aria-label={label}
+      className="grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-[17px]"
+    >
+      <Icon />
+    </button>
+  );
+  const reopenPreviewBtn = reopenBtn(
+    t('app.expand_preview_tooltip'),
+    claudeLeft ? PanelRightOpen : PanelLeftOpen,
+    () => previewPanelRef.current?.expand(),
+  );
+  const reopenChatBtn = reopenBtn(
+    t('app.expand_chat_tooltip'),
+    claudeLeft ? PanelLeftOpen : PanelRightOpen,
+    () => chatPanelRef.current?.expand(),
+  );
+
   const chatPanel = (
     <ResizablePanel
       key="chat"
@@ -838,9 +870,10 @@ export default function App() {
       collapsedSize={0}
       onCollapse={() => setChatCollapsed(true)}
       onExpand={() => setChatCollapsed(false)}
-      className={'flex flex-col ' + (claudeLeft ? 'border-r' : 'border-l')}
+      className="flex flex-col"
     >
       <div className="flex h-12 shrink-0 items-center gap-2 border-b bg-card px-2.5">
+        {!claudeLeft && previewCollapsed && reopenPreviewBtn}
         {active && (
           <span
             onMouseDown={(e) => startLayoutDrag('panel', e)}
@@ -885,6 +918,9 @@ export default function App() {
             )}
           </div>
         )}
+        {claudeLeft && previewCollapsed && (
+          <div className={active ? undefined : 'ml-auto'}>{reopenPreviewBtn}</div>
+        )}
       </div>
       <ErrorBoundary label="Chat">
         <ChatPanel
@@ -902,11 +938,16 @@ export default function App() {
   // pro lado do chat) com ‹ recolher chat, ⠿ arrastar e › recolher Preview. Fica INTEIRA do
   // lado do chat: o site do Preview é uma WebContentsView, que desenha por cima de todo o
   // DOM — o que passasse pra lá sumiria, e a oclusão acharia o Preview coberto pra sempre.
-  // Só existe com os dois painéis abertos; recolhido, quem reabre é a EdgeStrip.
+  // Com um painel recolhido a divisória some inteira (nada de faixa na borda): quem reabre é
+  // um botão no cabeçalho do painel que ficou, do lado onde o outro volta.
   const tabBtn =
     'grid h-6 w-5 place-items-center rounded-md transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-3.5';
   const handleEl = (
-    <ResizableHandle key="handle" onDragging={setSplitDragging}>
+    <ResizableHandle
+      key="handle"
+      onDragging={setSplitDragging}
+      className={chatCollapsed || previewCollapsed ? 'hidden' : undefined}
+    >
       {!chatCollapsed && !previewCollapsed && (
         <div
           className={cn(
@@ -942,37 +983,6 @@ export default function App() {
     </ResizableHandle>
   );
 
-  // Faixa de reabrir um painel recolhido: coluna fina e INTEIRA na borda (fora da área do
-  // site, então nada fica escondido sob a view). A seta aponta pra dentro da tela.
-  const edgeStrip = (side, label, onClick) => (
-    <button
-      type="button"
-      onClick={onClick}
-      title={label}
-      aria-label={label}
-      className={cn(
-        // Seta a 1/3 da altura: no meio ela batia na alça de largura do rail (⠿), que fica
-        // colada nesta faixa quando o chat recolhido é o do lado do rail.
-        'group flex w-5 shrink-0 items-start justify-center bg-card pt-[30vh] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-        side === 'left' ? 'border-r' : 'border-l',
-      )}
-    >
-      <span className="grid h-12 w-4 place-items-center rounded-md border bg-background shadow-sm transition-colors group-hover:border-primary/60 [&_svg]:size-3.5">
-        {side === 'left' ? <ChevronRight /> : <ChevronLeft />}
-      </span>
-    </button>
-  );
-  const chatStrip = (side) =>
-    edgeStrip(side, t('app.expand_chat_tooltip'), () => chatPanelRef.current?.expand());
-  const previewStrip = (side) =>
-    edgeStrip(side, t('app.expand_preview_tooltip'), () => previewPanelRef.current?.expand());
-  const leftStrip = claudeLeft
-    ? chatCollapsed && chatStrip('left')
-    : previewCollapsed && previewStrip('left');
-  const rightStrip = claudeLeft
-    ? previewCollapsed && previewStrip('right')
-    : chatCollapsed && chatStrip('right');
-
   const previewPanel = (
     <ResizablePanel
       key="preview"
@@ -996,6 +1006,9 @@ export default function App() {
           onTerminalChange={setTerminalOpen}
           onModeChange={setServerMode}
           onNewChatSession={() => chatControls.current?.newSession?.()}
+          collapsed={previewCollapsed}
+          headerLead={claudeLeft && chatCollapsed ? reopenChatBtn : null}
+          headerTail={!claudeLeft && chatCollapsed ? reopenChatBtn : null}
         />
       </ErrorBoundary>
     </ResizablePanel>
@@ -1024,7 +1037,6 @@ export default function App() {
             {barEl}
           </>
         )}
-        {leftStrip}
         <ResizablePanelGroup id="main-split" direction="horizontal" className="flex-1">
           {claudeLeft ? (
             <>
@@ -1040,7 +1052,6 @@ export default function App() {
             </>
           )}
         </ResizablePanelGroup>
-        {rightStrip}
         {!railFirst && !railHidden && (
           <>
             {barEl}
