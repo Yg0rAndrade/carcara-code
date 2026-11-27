@@ -8,7 +8,9 @@ import {
   Folder as FolderIcon,
   FolderPlus,
   PanelLeft,
+  PanelLeftDashed,
   PanelRight,
+  PanelRightDashed,
   Server,
   SquareTerminal,
 } from 'lucide-react';
@@ -160,7 +162,9 @@ export function TitleBar({
   // Liga/desliga de um painel: o MESMO botão abre e fecha, sempre no mesmo lugar (pedido de
   // 27/11: botão que pula de canto ao clicar não serve). Ligado = fundo marcado; não deixa
   // fechar o último painel aberto (a tela ficaria vazia).
-  const panelToggle = ({ open, onToggle, Icon, openLabel, closeLabel, lockOpen }) => {
+  // Fechado = contorno tracejado (o painel "falta") na cor de destaque, como o botão do rail
+  // recolhido: sem isso ligado e desligado pareciam iguais e ninguém achava como voltar.
+  const panelToggle = ({ open, onToggle, Icon, IconOff, openLabel, closeLabel, lockOpen }) => {
     const label = open ? closeLabel : openLabel;
     return (
       <button
@@ -174,10 +178,10 @@ export function TitleBar({
           NO_DRAG,
           iconButton,
           'disabled:pointer-events-none disabled:opacity-40',
-          open ? 'bg-muted text-foreground' : 'text-foreground/50',
+          open ? 'bg-muted text-foreground' : 'text-primary-ink',
         )}
       >
-        <Icon aria-hidden="true" />
+        {open ? <Icon aria-hidden="true" /> : <IconOff aria-hidden="true" />}
       </button>
     );
   };
@@ -187,6 +191,7 @@ export function TitleBar({
       open: panels.chatOpen,
       onToggle: panels.onToggleChat,
       Icon: panels.claudeLeft ? PanelLeft : PanelRight,
+      IconOff: panels.claudeLeft ? PanelLeftDashed : PanelRightDashed,
       openLabel: t('app.expand_chat_tooltip'),
       closeLabel: t('app.collapse_chat_tooltip'),
       lockOpen: !panels.previewOpen,
@@ -197,6 +202,7 @@ export function TitleBar({
       open: panels.previewOpen,
       onToggle: panels.onTogglePreview,
       Icon: panels.claudeLeft ? PanelRight : PanelLeft,
+      IconOff: panels.claudeLeft ? PanelRightDashed : PanelLeftDashed,
       openLabel: t('app.expand_preview_tooltip'),
       closeLabel: t('app.collapse_preview_tooltip'),
       lockOpen: !panels.chatOpen,
