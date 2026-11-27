@@ -8,6 +8,7 @@ import {
   Folder as FolderIcon,
   FolderPlus,
   PanelLeft,
+  PanelRight,
   Server,
   SquareTerminal,
 } from 'lucide-react';
@@ -44,7 +45,7 @@ function MenuItem({ icon: Icon, checked, disabled, onClick, children }) {
       role="menuitem"
       disabled={disabled}
       onClick={onClick}
-      className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] hover:bg-muted disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5 [&_svg]:shrink-0"
+      className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] hover:bg-muted focus-visible:bg-muted focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5 [&_svg]:shrink-0"
     >
       {Icon ? <Icon className="text-muted-foreground" /> : <span className="w-3.5" />}
       <span className="flex-1 truncate">{children}</span>
@@ -63,6 +64,8 @@ export function TitleBar({
   terminalOpen,
   onToggleTerminal,
   onOpenSettingsTab,
+  // Painéis Chat/Preview: { claudeLeft, chatOpen, previewOpen, onToggleChat, onTogglePreview }
+  panels,
 }) {
   const t = useT();
   const { theme } = useTheme();
@@ -131,7 +134,7 @@ export function TitleBar({
         onMouseEnter={() => openMenu && openMenu !== id && setOpenMenu(id)}
         className={cn(
           NO_DRAG,
-          'flex h-7 items-center rounded-md px-2.5 text-[13px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground',
+          'flex h-7 items-center rounded-md px-2.5 text-[13px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           openMenu === id && 'bg-muted text-foreground',
         )}
       >
@@ -142,7 +145,7 @@ export function TitleBar({
           role="menu"
           className={cn(
             NO_DRAG,
-            'absolute left-0 top-full z-50 mt-1 min-w-[220px] overflow-hidden rounded-md border bg-popover py-1 text-popover-foreground shadow-lg duration-100 animate-in fade-in slide-in-from-top-1',
+            'absolute left-0 top-full z-50 mt-1 min-w-[220px] overflow-hidden rounded-md border bg-popover py-1 text-popover-foreground shadow-lg duration-100 animate-in fade-in slide-in-from-top-1 motion-reduce:animate-none',
           )}
         >
           {items}
@@ -152,7 +155,52 @@ export function TitleBar({
   );
 
   const iconButton =
-    'grid size-7 place-items-center rounded-md text-foreground/70 transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-4';
+    'grid size-7 place-items-center rounded-md text-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4';
+
+  // Liga/desliga de um painel: o MESMO botão abre e fecha, sempre no mesmo lugar (pedido de
+  // 27/11: botão que pula de canto ao clicar não serve). Ligado = fundo marcado; não deixa
+  // fechar o último painel aberto (a tela ficaria vazia).
+  const panelToggle = ({ open, onToggle, Icon, openLabel, closeLabel, lockOpen }) => {
+    const label = open ? closeLabel : openLabel;
+    return (
+      <button
+        type="button"
+        onClick={onToggle}
+        disabled={open && lockOpen}
+        aria-pressed={open}
+        title={label}
+        aria-label={label}
+        className={cn(
+          NO_DRAG,
+          iconButton,
+          'disabled:pointer-events-none disabled:opacity-40',
+          open ? 'bg-muted text-foreground' : 'text-foreground/50',
+        )}
+      >
+        <Icon aria-hidden="true" />
+      </button>
+    );
+  };
+  const chatToggle =
+    panels &&
+    panelToggle({
+      open: panels.chatOpen,
+      onToggle: panels.onToggleChat,
+      Icon: panels.claudeLeft ? PanelLeft : PanelRight,
+      openLabel: t('app.expand_chat_tooltip'),
+      closeLabel: t('app.collapse_chat_tooltip'),
+      lockOpen: !panels.previewOpen,
+    });
+  const previewToggle =
+    panels &&
+    panelToggle({
+      open: panels.previewOpen,
+      onToggle: panels.onTogglePreview,
+      Icon: panels.claudeLeft ? PanelRight : PanelLeft,
+      openLabel: t('app.expand_preview_tooltip'),
+      closeLabel: t('app.collapse_preview_tooltip'),
+      lockOpen: !panels.chatOpen,
+    });
 
   return (
     <header
@@ -235,6 +283,14 @@ export function TitleBar({
         </nav>
 
         <div className="flex-1" />
+
+        {/* Na ordem em que os painéis aparecem na tela (o chat pode estar à direita). */}
+        {panels && (
+          <div className="flex items-center gap-0.5">
+            {panels.claudeLeft ? chatToggle : previewToggle}
+            {panels.claudeLeft ? previewToggle : chatToggle}
+          </div>
+        )}
 
         <ThemeMenu buttonClassName={iconButton} noDragClassName={NO_DRAG} />
       </div>

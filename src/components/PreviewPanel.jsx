@@ -395,9 +395,6 @@ export function PreviewPanel({
   // Painel recolhido (largura 0): a view do site precisa SUMIR — ela desenha por cima do
   // DOM e ficava 1px aparecendo na borda.
   collapsed = false,
-  // Botão de reabrir o chat recolhido, no começo ou no fim do cabeçalho (lado do chat).
-  headerLead = null,
-  headerTail = null,
 }) {
   const t = useT();
   const [view, setView] = useState('preview');
@@ -2140,7 +2137,6 @@ export function PreviewPanel({
               {flash.text}
             </div>
           )}
-          {headerLead}
           <Tabs value={effView} onValueChange={setView}>
             <TabsList className="h-8 gap-0.5 p-0.5">
               <TabsTrigger
@@ -2293,7 +2289,6 @@ export function PreviewPanel({
           >
             <TerminalIcon />
           </ToolButton>
-          {headerTail}
         </div>
       )}
 

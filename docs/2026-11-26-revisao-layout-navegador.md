@@ -35,3 +35,20 @@ com o chat, sobrava 1px do site (borda preta) na direita.
   PanelLeftOpen/PanelRightOpen). Sem projeto aberto, o chat recolhido volta sozinho (o Preview
   não tem cabeçalho nesse caso).
 - Smoke: novo passo "Preview recolhido: site e divisória somem" + reabrir pelo cabeçalho.
+
+## Rodada 3 (27/11): botão que muda de lugar rejeitado
+
+Feedback: o botão de reabrir pulava de canto ao clicar. Padrão novo (estilo VS Code): **dois
+botões fixos na barra de título**, à direita, na ordem em que os painéis aparecem (chat e
+Preview). O mesmo botão abre e fecha, com `aria-pressed` (ligado = fundo marcado), e não deixa
+fechar o último painel aberto. A divisória virou só pegador (⠿), sem setas. Os botões de reabrir
+no cabeçalho saíram.
+
+Web Interface Guidelines aplicadas nos arquivos mexidos: anel de foco (`focus-visible`) nos
+botões e menus da barra e na divisória; `motion-reduce` no menu; `&nbsp;` em "640 px".
+Ficou de fora: o pegador "mover Claude" (span com arraste) não tem alternativa de teclado.
+
+Instabilidade vista no smoke (1 de 4 rodadas): no passo de zoom 125%, o Preview apareceu
+recolhido (view com 1px). A janela de teste abriu com outro tamanho naquela rodada. Suspeita:
+os mínimos em px→% sobem com o zoom e o react-resizable-panels recolhe um painel `collapsible`
+que fica abaixo do mínimo. Não reproduziu de novo.
