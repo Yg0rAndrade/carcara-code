@@ -26,7 +26,7 @@ export function SplitWidthBadge() {
         <div className="flex items-baseline gap-2 rounded-full border bg-card/95 px-4 py-1.5 font-mono text-[13px] text-foreground shadow-lg">
           <span className="font-semibold tabular-nums">
             {width}
-            {'00a0'}px
+            &nbsp;px
           </span>
           {cls && <span className="text-muted-foreground">{t(`app.width_${cls}`)}</span>}
         </div>
