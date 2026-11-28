@@ -12,8 +12,12 @@ const ResizablePanelGroup = ({ className, ...props }) => (
 const ResizablePanel = ResizablePrimitive.Panel;
 
 // gripClassName: posição da alça (o App a encosta do lado do chat; ver handleEl em App.jsx).
+// Passthrough pra oclusão do Preview (igual DragHandle/ResizeBar): a área de pegar (::after)
+// passa ~4px da linha e, com o chat à direita, caía sobre a borda do site (WebContentsView);
+// a oclusão via a divisória ali e prendia o Preview como foto pra sempre.
 const ResizableHandle = ({ withHandle, className, gripClassName, children, ...props }) => (
   <ResizablePrimitive.PanelResizeHandle
+    data-preview-passthrough
     className={cn(
       'relative flex w-px items-center justify-center bg-border transition-colors hover:bg-primary data-[resize-handle-state=drag]:bg-primary focus-visible:bg-primary after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 focus-visible:outline-none',
       className,

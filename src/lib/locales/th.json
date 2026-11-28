@@ -100,6 +100,7 @@
     "cancel_button": "ยกเลิก",
     "remove_button": "ลบ",
     "move_claude_tooltip": "ลากเพื่อย้าย Claude ไปอีกด้าน",
+    "drag_open_preview": "ลากเพื่อเปิดตัวอย่างอีกครั้ง",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -797,7 +798,7 @@
     "uninstallCodexNote": "Codex ไม่มีตัวถอนการติดตั้งอย่างเป็นทางการ หากคุณติดตั้งผ่านสคริปต์ ให้ลบไบนารีด้วยตนเอง (พาธด้านล่าง) คำสั่งที่แสดงใช้ได้เฉพาะเมื่อคุณติดตั้งผ่าน npm",
     "uninstallOpencodeNote": "ใช้ตัวถอนการติดตั้งของ OpenCode เอง ทางเลือกอื่น หากคุณติดตั้งผ่าน npm: npm uninstall -g opencode-ai",
     "uninstallAgyNote": "Antigravity เป็นแอป Windows เปิด \"Apps\" ของ Windows แล้วถอนการติดตั้งที่นั่น การตั้งค่าบางอย่างอาจยังคงอยู่",
-    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%Drael on Windows, ~/.drael elsewhere).",
+    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%\\Drael on Windows, ~/.drael elsewhere).",
     "appTheme": "ธีมอินเทอร์เฟซ",
     "themeLight": "สว่าง",
     "themeDark": "มืด",

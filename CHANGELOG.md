@@ -3,7 +3,23 @@
 Notas de versão do Carcará Code. As versões seguem versionamento semântico
 (`MAJOR.MINOR.PATCH`), da mais nova para a mais antiga.
 
-## [0.1.19] — 2026-11-18
+## [0.1.19] — 2026-11-28
+
+### Adicionado
+
+- **Tela própria para projeto que é um app Electron:** o Preview web só mostraria o
+  renderer sem o main, então no lugar dele aparecem os scripts do `package.json` como ações
+  com nome de gente (abrir o app, modo dev, build, empacotar por sistema). Cada ação roda no
+  terminal do painel. O Preview web continua disponível em "Abrir o Preview web mesmo assim".
+- **Drael na lista de CLIs de IA:** instalar, atualizar e desinstalar pelo Gerenciar IAs,
+  com logo.
+- **Largura no arraste da divisória:** enquanto você arrasta, o Preview mostra a largura que
+  o site vai ter e a faixa de tela (celular, tablet, desktop). Com o DevTools aberto conta só
+  a área do site; no modo aparelho o número não aparece (a largura é a do aparelho).
+- **Links no terminal livre** abrem numa aba nova do Preview com um clique (links OSC 8 e
+  texto puro), como já acontecia no terminal do Claude.
+- **Dica do "selecionar elemento"** ("Clique num elemento para copiar · Esc cancela") volta
+  a aparecer, agora dentro da página, como a do recorte do print.
 
 ### Mudado
 
@@ -12,6 +28,13 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
   nível, igual no Chrome, e não depende mais da página do app pra saber se está visível.
   O motor antigo fica de reserva por uma versão: `"previewEngine": "webview"` no
   `config.json` volta pra ele sem precisar de outra versão.
+- **Abrir e fechar o Chat e o Preview** pelos botões fixos da barra de título: o mesmo botão
+  abre e fecha e nunca muda de lugar. Painel fechado mostra o ícone tracejado em destaque.
+  A divisória entre os dois só arrasta.
+- **Preview recolhido:** a divisória fica na borda da janela e arrastá-la traz o navegador
+  de volta, além do botão da barra de título.
+- **Recolher o rail** virou item do menu Projetos; o botão na barra só aparece com ele
+  recolhido.
 - **Busca na página (Ctrl+F)** abre dentro da barra de URL, não mais por cima do site.
 - **"Foco no site"** (Ctrl +/− zooma o site, não o app) agora acende a barra de URL, em
   vez de uma borda por cima do site.
@@ -20,14 +43,22 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
   aparecem do lado do chat, longe do Preview.
 - **Recorte do print** acontece dentro da página: a rodinha rola o site de verdade
   (inclusive caixas roláveis internas) enquanto você enquadra.
-- **Botões de recolher e alça da divisória** chat | Preview ficam inteiros do lado do chat.
 - **Balão de dica do modo celular** aparece ao lado do aparelho, não mais por cima da tela.
 - **Modo celular mais fiel:** o aparelho é emulado como no device mode do Chrome. Página
   sem `<meta name="viewport">` abre com 980 px de largura, como num celular de verdade.
 - **Recarregar (F5)** volta a ser um recarregar normal, que mantém o voltar/avançar.
+- **Ícone novo** (flat, logo espelhada), com `.ico` próprio na janela do Windows e splash
+  no mesmo desenho.
 
 ### Corrigido
 
+- **Perda de configurações (projetos e sessões) com o disco cheio:** o `config.json` agora
+  é gravado de forma atômica, num arquivo temporário que só substitui o bom quando foi
+  escrito inteiro, e a versão anterior fica num `.bak`. Se o arquivo aparecer vazio ou
+  cortado, o app recupera do `.bak`.
+- **Conversa duplicada em duas abas:** quando um config antigo tinha a mesma conversa em
+  duas abas, retomar punha dois CLIs no mesmo histórico e as abas se misturavam. Agora a
+  segunda abre uma cópia com id próprio.
 - **Animações congeladas no Preview depois de minimizar ou encobrir a janela (Windows):**
   sites com GSAP/`requestAnimationFrame` voltavam sem nenhum quadro de animação e com
   textos invisíveis. Com o novo motor e o rastreio nativo de oclusão de janela do Chromium
@@ -36,6 +67,17 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
 - **Link clicado no terminal do Claude** abria uma janela solta por cima do app, depois de
   um aviso em inglês ("This link could potentially be dangerous"). Agora abre numa aba nova
   do Preview do projeto, como o botão do meio num link do site.
+- **Link clicado antes de o servidor subir** escondia o site do projeto para sempre: a aba
+  do localhost agora é criada quando o servidor fica pronto.
+- **Chat à direita prendia o site como uma foto** (sem clique e sem rolagem).
+- **DevTools (F12)** abria em branco; agora encaixa de primeira. No motor de reserva
+  (`webview`) ele não abria; e com o Preview recolhido não aparece mais por cima do chat.
+- **Erro dentro do Preview** deixava as abas do site por cima do aviso de erro (e tocando
+  áudio). Agora elas são fechadas junto.
+- **App Electron com o "Preview web mesmo assim" falhando no boot:** o log do erro sumia na
+  hora; agora fica à mostra.
+- **Botão do chat sem projeto aberto** piscava e voltava; agora fica desabilitado.
+- **Caminho de desinstalação do Drael** aparecia sem a barra (`%LOCALAPPDATA%\Drael`).
 
 ## [0.1.18] — 2026-11-13
 

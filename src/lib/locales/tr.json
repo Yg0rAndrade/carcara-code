@@ -100,6 +100,7 @@
     "cancel_button": "İptal",
     "remove_button": "Kaldır",
     "move_claude_tooltip": "Claude'u diğer tarafa taşımak için sürükle",
+    "drag_open_preview": "Önizlemeyi geri getirmek için sürükleyin",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -797,7 +798,7 @@
     "uninstallCodexNote": "Codex'in resmi bir kaldırıcısı yok. Betikle yüklediysen ikili dosyayı elle kaldır (yol aşağıda). Gösterilen komut yalnızca npm ile yüklediysen çalışır.",
     "uninstallOpencodeNote": "OpenCode'un kendi kaldırıcısını kullanır. Alternatif olarak, npm ile yüklediysen: npm uninstall -g opencode-ai.",
     "uninstallAgyNote": "Antigravity bir Windows uygulamasıdır. Windows \"Uygulamalar\"ı açıp oradan kaldır. Bazı ayarlar kalabilir.",
-    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%Drael on Windows, ~/.drael elsewhere).",
+    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%\\Drael on Windows, ~/.drael elsewhere).",
     "appTheme": "Arayüz teması",
     "themeLight": "Açık",
     "themeDark": "Koyu",

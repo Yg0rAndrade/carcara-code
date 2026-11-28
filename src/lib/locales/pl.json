@@ -100,6 +100,7 @@
     "cancel_button": "Anuluj",
     "remove_button": "Usuń",
     "move_claude_tooltip": "Przeciągnij, aby przenieść Claude na drugą stronę",
+    "drag_open_preview": "Przeciągnij, aby przywrócić podgląd",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -797,7 +798,7 @@
     "uninstallCodexNote": "Codex nie ma oficjalnego deinstalatora. Jeśli zainstalowałeś go przez skrypt, usuń plik binarny ręcznie (ścieżka poniżej). Pokazane polecenie działa tylko jeśli instalowałeś przez npm.",
     "uninstallOpencodeNote": "Używa własnego deinstalatora OpenCode. Alternatywnie, jeśli instalowałeś przez npm: npm uninstall -g opencode-ai.",
     "uninstallAgyNote": "Antigravity to aplikacja Windows. Otwórz \"Aplikacje\" w Windows i odinstaluj ją tam. Niektóre ustawienia mogą pozostać.",
-    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%Drael on Windows, ~/.drael elsewhere).",
+    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%\\Drael on Windows, ~/.drael elsewhere).",
     "appTheme": "Motyw interfejsu",
     "themeLight": "Jasny",
     "themeDark": "Ciemny",

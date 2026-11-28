@@ -904,12 +904,16 @@ export default function App() {
   // Divisória: só arrastar (pegador ⠿ numa aba colada na linha, do lado do chat — o site do
   // Preview é uma WebContentsView e desenha por cima de todo o DOM). Abrir/fechar painel NÃO
   // mora aqui: são os botões fixos da barra de título (o mesmo botão abre e fecha, nunca
-  // muda de lugar). Com um painel recolhido a divisória some.
+  // muda de lugar). Com o chat recolhido a divisória some (a aba ficaria fora da janela).
+  // Com o Preview recolhido ela FICA, colada na borda da janela: arrastá-la traz o navegador
+  // de volta (a lib reabre o painel colapsável). Com `hidden` o retângulo dela seria zero e
+  // o react-resizable-panels nunca iniciaria o arraste.
   const handleEl = (
     <ResizableHandle
       key="handle"
       onDragging={setSplitDragging}
-      className={chatCollapsed || previewCollapsed ? 'hidden' : undefined}
+      title={previewCollapsed ? t('app.drag_open_preview') : undefined}
+      className={chatCollapsed ? 'hidden' : undefined}
     >
       <div
         aria-hidden="true"
@@ -970,6 +974,7 @@ export default function App() {
         panels={{
           claudeLeft,
           chatOpen: !chatCollapsed,
+          hasProject: !!active,
           previewOpen: !previewCollapsed,
           onToggleChat: toggleChat,
           onTogglePreview: togglePreview,

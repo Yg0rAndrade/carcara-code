@@ -41,6 +41,18 @@ export const INJECT = `(() => {
   tag.style.cssText = 'position:fixed;z-index:2147483647;pointer-events:none;font:600 11px ui-monospace,monospace;color:#fff;background:'+ACCENT+';padding:2px 6px;border-radius:4px;white-space:nowrap;display:none;';
   document.documentElement.appendChild(box);
   document.documentElement.appendChild(tag);
+  // Dica na tela ("Clique num elemento… · Esc cancela"). O host define o texto já traduzido
+  // em window.__carcaraGrabHint antes de injetar (ver grabInjectWithHint); sem ele, sem pílula.
+  var hint = null;
+  if (window.__carcaraGrabHint) {
+    hint = document.createElement('div');
+    hint.className = '__carcara-grab-hint';
+    hint.textContent = String(window.__carcaraGrabHint);
+    hint.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;'
+      + 'padding:6px 12px;border-radius:999px;background:rgba(20,20,22,.88);color:#fff;'
+      + 'font:500 12px system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.3);';
+    document.documentElement.appendChild(hint);
+  }
   var prevCursor = document.documentElement.style.cursor;
   document.documentElement.style.cursor = 'crosshair';
 
@@ -334,7 +346,7 @@ export const INJECT = `(() => {
     document.removeEventListener('keydown', onKey, true);
     BLOCK.forEach(function(t){ document.removeEventListener(t, block, true); });
     document.documentElement.style.cursor = prevCursor;
-    try { box.remove(); tag.remove(); vig.remove(); } catch (e) {}
+    try { box.remove(); tag.remove(); vig.remove(); if (hint) hint.remove(); } catch (e) {}
     window.__carcaraGrab = null;
   }
 
@@ -346,3 +358,8 @@ export const INJECT = `(() => {
 })();`;
 
 export const CLEANUP = `(() => { if (window.__carcaraGrab && window.__carcaraGrab.teardown) window.__carcaraGrab.teardown(); })();`;
+
+// INJECT com a dica traduzida na tela. Não é `export function` de propósito: o
+// scripts/grab-source.smoke.cjs lê este arquivo trocando `export const` por `const`.
+export const grabInjectWithHint = (hint) =>
+  'window.__carcaraGrabHint = ' + JSON.stringify(String(hint || '')) + ';' + INJECT;

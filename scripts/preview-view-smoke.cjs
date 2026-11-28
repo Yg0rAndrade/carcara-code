@@ -532,9 +532,9 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
   } finally {
     // Mata a ÁRVORE: no Windows `proc.kill()` deixa os filhos do Electron (e a porta de
     // depuração) vivos — a próxima rodada não consegue abrir a 9333 (DESAFIOS, killTree).
-    if (process.platform === 'win32') {
-      require('child_process').spawnSync('taskkill', ['/F', '/T', '/PID', String(proc.pid)]);
-    } else proc.kill('SIGKILL');
+    const kt = require('../electron/platform.cjs').killTreeCmdFor(proc.pid);
+    if (kt) require('child_process').spawnSync(kt.cmd, kt.args);
+    else proc.kill('SIGKILL');
     await sleep(800);
     if (!KEEP) {
       try {

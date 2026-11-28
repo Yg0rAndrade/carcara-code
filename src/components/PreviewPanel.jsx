@@ -45,7 +45,7 @@ import { ScaffoldWizard } from './ScaffoldWizard.jsx';
 import { cn } from '@/lib/utils';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
 import { FindBar } from './FindBar.jsx';
-import { INJECT, CLEANUP, GRAB_SENTINEL, GRAB_CANCEL } from '@/lib/grabScript';
+import { grabInjectWithHint, CLEANUP, GRAB_SENTINEL, GRAB_CANCEL } from '@/lib/grabScript';
 import { NO_HOVER_INJECT, NO_HOVER_CLEANUP } from '@/lib/noHoverScript';
 import { normalizeViewport, resolveDevice, clampCustom, fitDevice } from '@/lib/devices';
 import { DeviceFrame } from './ui/device-frame.jsx';
@@ -434,13 +434,19 @@ export function PreviewPanel({
   shotRef.current = shot;
   // Motor das abas: 'view' (WebContentsView, padrão) ou 'webview' (reserva, via
   // `"previewEngine": "webview"` no config.json). Lido uma vez; abas já abertas não mudam.
+  // O ref serve o createTab (deps estáveis); o state existe porque o getConfig é assíncrono
+  // e o efeito que cria o <webview> do DevTools precisa RODAR DE NOVO quando o motor chega
+  // (com deps [] ele via sempre 'view' e o DevTools do motor 'webview' nunca encaixava).
   const engineRef = useRef('view');
+  const [engine, setEngine] = useState('view');
   useEffect(() => {
     let alive = true;
     window.api
       .getConfig?.()
       .then((cfg) => {
-        if (alive) engineRef.current = normalizeEngine(cfg && cfg.previewEngine);
+        if (!alive) return;
+        engineRef.current = normalizeEngine(cfg && cfg.previewEngine);
+        setEngine(engineRef.current);
       })
       .catch(() => {});
     return () => {
@@ -572,6 +578,10 @@ export function PreviewPanel({
   }, []);
   const devtoolsHostRef = useRef(null); // slot do DevTools (div; no motor 'view' só é medido)
   const devtoolsRef = useRef(null); // superfície que hospeda o DevTools (<webview> ou view)
+  // O host do DevTools pode aparecer agora? (painel aberto, site à mostra, nada por cima,
+  // Preview não recolhido). Ref porque o dockDevtools encaixa dois rAFs depois do efeito
+  // de visibilidade e precisa da MESMA regra; ver o efeito "Host do DevTools" mais abaixo.
+  const devtoolsVisibleRef = useRef(false);
   // Retângulo do painel do site em px CSS do app (o motor 'view' posiciona a view nele).
   const panelBox = () => {
     const el = containerRef.current;
@@ -597,7 +607,7 @@ export function PreviewPanel({
   // ela vira a aba visível do projeto. As listeners atualizam a barra/nav só quando
   // ESTA aba é a ativa do projeto ativo — abas de fundo carregam sem mexer na UI.
   const createTab = useCallback(
-    (projectPath, url, { activate = true } = {}) => {
+    (projectPath, url, { activate = true, root = false } = {}) => {
       const proj = getProjTabs(projectPath);
       const id = ++tabIdRef.current;
       // Superfície do site: WebContentsView (padrão) ou <webview> (reserva). Mesma forma nos
@@ -622,6 +632,7 @@ export function PreviewPanel({
         favicon: '',
         canBack: false,
         canFwd: false,
+        root, // aba do servidor de preview (a que o showWebFor cria)
       };
       proj.tabs.push(tab);
       if (activate) proj.activeId = id;
@@ -691,16 +702,12 @@ export function PreviewPanel({
       });
       // Botões laterais do mouse → voltar/avançar (detecta no DOM da página).
       w.addEventListener('dom-ready', () => {
-        try {
-          w.executeJavaScript(NAV_INJECT);
-        } catch {}
+        safeExec(w, NAV_INJECT);
         // Modo celular: a navegação/reload traz folhas de estilo novas e apaga o que foi
         // injetado, então re-mata o :hover a cada dom-ready. E re-afirma a emulação de
         // toque (persiste no debugger, mas garante depois de navegar).
         if (touchModeRef.current) {
-          try {
-            w.executeJavaScript(NO_HOVER_INJECT);
-          } catch {}
+          safeExec(w, NO_HOVER_INJECT);
           try {
             window.api.previewEmulateTouch(w.getWebContentsId(), true);
           } catch {}
@@ -803,9 +810,7 @@ export function PreviewPanel({
   }, []);
   const stopGrab = useCallback(() => {
     const w = active && activeWebviewOf(active.path);
-    try {
-      w && w.executeJavaScript(CLEANUP);
-    } catch {}
+    safeExec(w, CLEANUP);
     setGrabbing(false);
   }, [active]);
 
@@ -815,26 +820,24 @@ export function PreviewPanel({
     const w = activeWebviewOf(active.path);
     if (!w) return;
     if (grabbing) {
-      try {
-        w.executeJavaScript(CLEANUP);
-      } catch {}
+      safeExec(w, CLEANUP);
       setGrabbing(false);
     } else {
       stopShoot(); // entrar no seletor desliga o print
-      w.executeJavaScript(INJECT)
+      // A dica ("Clique num elemento… · Esc cancela") mora DENTRO da página, como a do
+      // recorte: a view do site desenha por cima de qualquer pílula do DOM do app.
+      // Promise.resolve: o <webview> lança síncrono antes do dom-ready, a view rejeita.
+      Promise.resolve()
+        .then(() => w.executeJavaScript(grabInjectWithHint(t('preview.grab_active'))))
         .then(() => setGrabbing(true))
         .catch(() => {});
     }
-  }, [active, grabbing, stopShoot]);
+  }, [active, grabbing, stopShoot, t]);
 
   // Sai do modo "selecionar" se deixar o preview/site (troca de aba, para o servidor, etc.).
   useEffect(() => {
     if (grabbing && !(view === 'preview' && mode === 'web')) {
-      for (const w of allWebviews()) {
-        try {
-          w.executeJavaScript(CLEANUP);
-        } catch {}
-      }
+      for (const w of allWebviews()) safeExec(w, CLEANUP);
       setGrabbing(false);
     }
   }, [view, mode, grabbing]);
@@ -859,11 +862,7 @@ export function PreviewPanel({
     if (!grabbing) return;
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
-      for (const w of allWebviews()) {
-        try {
-          w.executeJavaScript(CLEANUP);
-        } catch {}
-      }
+      for (const w of allWebviews()) safeExec(w, CLEANUP);
       setGrabbing(false);
     };
     window.addEventListener('keydown', onKey, true);
@@ -971,7 +970,8 @@ export function PreviewPanel({
     const w = activeWebviewOf(active.path);
     if (!w) return;
     stopGrab();
-    w.executeJavaScript(cropInject(t('preview.shot_active')))
+    Promise.resolve()
+      .then(() => w.executeJavaScript(cropInject(t('preview.shot_active'))))
       .then(() => setShooting(true))
       .catch(() => {});
   }, [active, stopGrab, t]);
@@ -1047,14 +1047,17 @@ export function PreviewPanel({
       // e setUrl/setMode nunca rodavam: o preview ficava preso no log com o NOME do
       // projeto na barra. Atualizando o estado antes, a virada acontece de qualquer jeito.
       const proj = getProjTabs(projectPath);
+      // Sem a aba "raiz" (servidor de preview) → cria. Olhar só `tabs.length` não basta: um
+      // link clicado no terminal ANTES de o servidor subir já abriu uma aba comum, e aí o
+      // localhost nunca aparecia (só Reiniciar/Parar recuperavam).
+      const needsRoot = !proj.tabs.some((tab) => tab.root);
       if (activePathRef.current === projectPath) {
         setMode('web');
-        // Já tem abas abertas (voltando pro projeto): reflete a aba ativa, não força a raiz.
-        setUrl(proj.tabs.length ? activeTabOf(projectPath)?.url || u : u);
+        // Já tem a raiz (voltando pro projeto): reflete a aba ativa, não força a raiz.
+        setUrl(needsRoot ? u : activeTabOf(projectPath)?.url || u);
       }
-      // Sem nenhuma aba ainda → cria a aba "raiz" (servidor de preview).
-      if (proj.tabs.length === 0) {
-        const create = () => createTab(projectPath, u, { activate: true });
+      if (needsRoot) {
+        const create = () => createTab(projectPath, u, { activate: true, root: true });
         try {
           create();
         } catch {
@@ -1099,7 +1102,7 @@ export function PreviewPanel({
           const r = slot.getBoundingClientRect();
           host.layout({ x: r.left, y: r.top, width: r.width, height: r.height }, 'desktop');
         }
-        host.show(true);
+        host.show(devtoolsVisibleRef.current);
         devtoolsRef.current = host;
       } catch {
         return;
@@ -1207,7 +1210,7 @@ export function PreviewPanel({
   // Motor 'webview': cria o <webview> que HOSPEDA o DevTools (à direita). Existe sempre
   // (escondido quando fechado). No motor 'view' o host nasce no dockDevtools.
   useEffect(() => {
-    if (engineRef.current !== 'webview') {
+    if (engine !== 'webview') {
       return () => closeDevtoolsHost();
     }
     const w = document.createElement('webview');
@@ -1222,7 +1225,24 @@ export function PreviewPanel({
       } catch {}
       devtoolsRef.current = null;
     };
-  }, []);
+  }, [engine]);
+
+  // Desmontagem (ErrorBoundary do Preview mostrando o erro, "Tentar novamente"): as views
+  // das abas são nativas e ficam POR CIMA de todo o DOM. O main só as limpa quando a janela
+  // navega ou o renderer cai, então sem isto elas sobravam órfãs cobrindo o card de erro
+  // (e tocando áudio) até recarregar a janela.
+  useEffect(
+    () => () => {
+      for (const p of projTabsRef.current.values())
+        for (const tab of p.tabs) {
+          try {
+            tab.webview.destroy();
+          } catch {}
+        }
+      projTabsRef.current.clear();
+    },
+    [],
+  );
 
   // F12 / "Inspecionar elemento" (vêm do processo principal) abrem/fecham o DevTools.
   useEffect(() => {
@@ -1427,9 +1447,10 @@ export function PreviewPanel({
   }, [occluded]);
 
   // Host do DevTools (motor 'view'): visível com o painel aberto e nada por cima.
+  devtoolsVisibleRef.current = !!(devtoolsOpen && showingSite && !occluded && !collapsed);
   useEffect(() => {
     const dt = devtoolsRef.current;
-    if (dt && dt.kind === 'view') dt.show(devtoolsOpen && showingSite && !occluded && !collapsed);
+    if (dt && dt.kind === 'view') dt.show(devtoolsVisibleRef.current);
   }, [devtoolsOpen, showingSite, occluded, collapsed, tabBar.activeId]);
 
   // Troca o modo de visualização (desktop/tablet/celular): re-aplica o viewport em
@@ -1515,11 +1536,7 @@ export function PreviewPanel({
   // dentro do site; sair do modo celular restaura os seletores originais.
   useEffect(() => {
     const script = touchMode ? NO_HOVER_INJECT : NO_HOVER_CLEANUP;
-    for (const w of allWebviews()) {
-      try {
-        w.executeJavaScript(script);
-      } catch {}
-    }
+    for (const w of allWebviews()) safeExec(w, script);
   }, [touchMode]);
 
   // Silencia a mídia do preview que não está à mostra. Só toca som o webview da aba
@@ -2329,6 +2346,10 @@ export function PreviewPanel({
         <div className="relative isolate min-h-0 min-w-0 flex-1">
           <div
             ref={containerRef}
+            // Lidos pelo SplitWidthBadge (App): a largura do SITE é esta área (sem o DevTools),
+            // e no modo aparelho ela não muda com a divisória.
+            data-preview-site=""
+            data-preview-device={viewport !== 'desktop' ? '' : undefined}
             className={cn(
               'absolute inset-0',
               !inPreview && 'pointer-events-none',

@@ -100,6 +100,7 @@
     "cancel_button": "Hủy",
     "remove_button": "Xóa",
     "move_claude_tooltip": "Kéo để chuyển Claude sang phía bên kia",
+    "drag_open_preview": "Kéo để mở lại bản xem trước",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -797,7 +798,7 @@
     "uninstallCodexNote": "Codex không có trình gỡ cài đặt chính thức. Nếu bạn cài qua script, hãy gỡ tệp nhị phân thủ công (đường dẫn bên dưới). Lệnh hiển thị chỉ hoạt động nếu bạn cài qua npm.",
     "uninstallOpencodeNote": "Dùng trình gỡ cài đặt riêng của OpenCode. Thay thế, nếu bạn cài qua npm: npm uninstall -g opencode-ai.",
     "uninstallAgyNote": "Antigravity là một ứng dụng Windows. Mở \"Apps\" của Windows và gỡ cài đặt tại đó. Một số cài đặt có thể vẫn còn.",
-    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%Drael on Windows, ~/.drael elsewhere).",
+    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%\\Drael on Windows, ~/.drael elsewhere).",
     "appTheme": "Giao diện màu",
     "themeLight": "Sáng",
     "themeDark": "Tối",

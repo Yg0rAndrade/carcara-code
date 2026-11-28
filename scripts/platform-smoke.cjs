@@ -6,6 +6,7 @@ const {
   loginArgsFor,
   shellChoicesFor,
   whichCmdFor,
+  killTreeCmdFor,
   isWin,
   isMac,
   isLinux,
@@ -78,6 +79,11 @@ assert(Array.isArray(winShells.find((s) => s.id === 'wsl').verify), 'wsl tem ver
 
 // whichCmdFor: localizador de binário por SO, com fallback 'which'
 assert(whichCmdFor('win32') === 'where', 'win -> where');
+// killTreeCmdFor: Windows mata a árvore com taskkill; o resto usa proc.kill
+assert(killTreeCmdFor(42, 'win32').cmd === 'taskkill', 'win -> taskkill');
+assert(killTreeCmdFor(42, 'win32').args.join(' ') === '/F /T /PID 42', 'win -> /T com o pid');
+assert(killTreeCmdFor(42, 'darwin') === null, 'mac -> proc.kill');
+assert(killTreeCmdFor(42, 'linux') === null, 'linux -> proc.kill');
 assert(whichCmdFor('darwin') === 'which', 'mac -> which');
 assert(whichCmdFor('linux') === 'which', 'linux -> which');
 assert(whichCmdFor('sunos') === 'which', 'SO desconhecido -> which (fallback)');

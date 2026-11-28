@@ -65,7 +65,14 @@ function writeJson(file, value) {
   let fd;
   try {
     fd = fs.openSync(tmp, 'w');
-    fs.writeSync(fd, data);
+    // writeSync pode gravar MENOS bytes que o pedido (disco quase cheio) sem lançar, e o
+    // .tmp cortado iria por cima do arquivo bom. Repete até gravar tudo; se não avançar, erro.
+    const buf = Buffer.from(data, 'utf8');
+    for (let off = 0; off < buf.length;) {
+      const n = fs.writeSync(fd, buf, off, buf.length - off);
+      if (!(n > 0)) throw Object.assign(new Error('escrita parcial do .tmp'), { code: 'ENOSPC' });
+      off += n;
+    }
     fs.fsyncSync(fd);
   } catch (e) {
     try {

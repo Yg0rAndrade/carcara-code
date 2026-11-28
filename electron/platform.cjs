@@ -149,6 +149,14 @@ function whichCmdFor(platform = process.platform) {
   return tableFor(platform).whichCmd || 'which';
 }
 
+// Como matar um processo E os filhos dele. No Windows `proc.kill()` deixa os filhos vivos
+// (o Electron segura a porta de depuração), então vai `taskkill /T`. Devolve
+// { cmd, args } pra rodar com spawnSync, ou null = basta `proc.kill('SIGKILL')`.
+function killTreeCmdFor(pid, platform = process.platform) {
+  if (platform === 'win32') return { cmd: 'taskkill', args: ['/F', '/T', '/PID', String(pid)] };
+  return null;
+}
+
 // Identidade registrada via app.setName() (ver comentário do appId na TABELA acima).
 function appIdFor(platform = process.platform) {
   return tableFor(platform).appId;
@@ -239,6 +247,7 @@ module.exports = {
   loginArgsFor,
   shellChoicesFor,
   whichCmdFor,
+  killTreeCmdFor,
   appIdFor,
   windowIconFor,
   fixLoginPath,

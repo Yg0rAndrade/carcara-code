@@ -47,6 +47,25 @@ describe('json-store', () => {
     expect(fs.existsSync(`${file}.tmp`)).toBe(false);
   });
 
+  it('escrita parcial (writeSync grava menos sem lançar): completa o arquivo', () => {
+    const real = fs.writeSync;
+    vi.spyOn(fs, 'writeSync').mockImplementation((fd, buf, off, len) =>
+      real(fd, buf, off, Math.min(len, 7)),
+    );
+    writeJson(file, { projects: ['a', 'b', 'c'] });
+    vi.restoreAllMocks();
+    expect(readJson(file).value).toEqual({ projects: ['a', 'b', 'c'] });
+  });
+
+  it('escrita que não avança: falha e o arquivo antigo fica intacto', () => {
+    writeJson(file, { projects: ['a'] });
+    vi.spyOn(fs, 'writeSync').mockImplementation(() => 0);
+    expect(() => writeJson(file, { projects: [] })).toThrow(/parcial/);
+    vi.restoreAllMocks();
+    expect(readJson(file).value).toEqual({ projects: ['a'] });
+    expect(fs.existsSync(`${file}.tmp`)).toBe(false);
+  });
+
   it('arquivo vazio/truncado: recupera do .bak e preserva o quebrado', () => {
     writeJson(file, { projects: ['a'] });
     writeJson(file, { projects: ['a', 'b'] }); // .bak = ['a']

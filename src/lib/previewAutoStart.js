@@ -45,6 +45,12 @@ export function decideAutoStart({
   if (previewType == null) return { action: 'empty', markHandled: running };
   // De pé, mas ainda sem porta: acompanha o que já está subindo — nunca sobe outro.
   if (running) return { action: 'attach', markHandled: true };
+  // Fora do ar e já tratado: o usuário parou, ou o servidor caiu. NÃO relança.
+  // Num re-run do mesmo projeto nem mexe no modo, senão o log com o erro de quem
+  // caiu some da tela justo quando o usuário precisa lê-lo. Vem ANTES dos ramos de
+  // auto-start desligado e de app Electron: se a pessoa subiu o servidor na mão e ele
+  // caiu, o re-run do efeito não pode trocar o log do erro pela tela vazia.
+  if (handled) return { action: sameProject ? 'keep' : 'empty', markHandled: false };
   // Auto-start desligado no projeto: não sobe nada sozinho. Marca como tratado pra o
   // botão Iniciar continuar sendo o único caminho, mesmo se o efeito re-rodar. Vale só
   // pra este ramo: quem já está no ar continua sendo mostrado normalmente acima.
@@ -53,9 +59,5 @@ export function decideAutoStart({
   // carregando (sem preload/IPC). Nunca sobe sozinho; a tela vazia oferece os scripts.
   // Quem já está no ar (a pessoa pediu o Preview web mesmo assim) continua acima.
   if (isElectron) return { action: 'empty', markHandled: true };
-  // Fora do ar e já tratado: o usuário parou, ou o servidor caiu. NÃO relança.
-  // Num re-run do mesmo projeto nem mexe no modo, senão o log com o erro de quem
-  // caiu some da tela justo quando o usuário precisa lê-lo.
-  if (handled) return { action: sameProject ? 'keep' : 'empty', markHandled: false };
   return { action: 'start', markHandled: true };
 }

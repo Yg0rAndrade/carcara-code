@@ -1,6 +1,11 @@
 // Camada sobre o Preview enquanto a divisória chat/Preview é arrastada: o site vira foto
 // durante o arraste (a WebContentsView não acompanha o DOM a cada pixel), então a camada
 // tinge a área e mostra a largura que o site vai ter ao soltar, com a faixa de tela.
+//
+// Mede a área do SITE (`[data-preview-site]`, marcada no PreviewPanel), não o painel
+// inteiro: com o DevTools aberto o site é o painel menos o DevTools. No modo aparelho
+// (`data-preview-device`) a largura do site é a do aparelho e não muda com a divisória,
+// então o selo não aparece (só o tingido).
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '@/lib/i18n';
 import { viewportClass } from '@/lib/viewportClass.js';
@@ -10,10 +15,11 @@ export function SplitWidthBadge() {
   const ref = useRef(null);
   const [width, setWidth] = useState(0);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
+    const layer = ref.current;
+    const site = layer?.parentElement?.querySelector('[data-preview-site]');
+    if (!site || site.hasAttribute('data-preview-device')) return undefined;
     const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
-    ro.observe(el);
+    ro.observe(site);
     return () => ro.disconnect();
   }, []);
   const cls = viewportClass(width);

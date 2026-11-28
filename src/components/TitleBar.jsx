@@ -194,7 +194,9 @@ export function TitleBar({
       IconOff: panels.claudeLeft ? PanelLeftDashed : PanelRightDashed,
       openLabel: t('app.expand_chat_tooltip'),
       closeLabel: t('app.collapse_chat_tooltip'),
-      lockOpen: !panels.previewOpen,
+      // Sem projeto o App devolve o chat na hora (o Preview não tem nada pra mostrar):
+      // recolher piscaria e voltaria. Trava em vez de fingir que fez algo.
+      lockOpen: !panels.previewOpen || !panels.hasProject,
     });
   const previewToggle =
     panels &&

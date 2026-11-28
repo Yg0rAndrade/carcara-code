@@ -100,6 +100,7 @@
     "cancel_button": "취소",
     "remove_button": "제거",
     "move_claude_tooltip": "드래그하여 Claude를 반대쪽으로 옮기세요",
+    "drag_open_preview": "드래그해서 미리보기 다시 열기",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -797,7 +798,7 @@
     "uninstallCodexNote": "Codex에는 공식 제거 프로그램이 없습니다. 스크립트로 설치했다면 바이너리를 직접 제거하세요 (아래 경로). 표시된 명령은 npm으로 설치한 경우에만 작동합니다.",
     "uninstallOpencodeNote": "OpenCode 자체 제거 프로그램을 사용합니다. npm으로 설치한 경우 대안: npm uninstall -g opencode-ai.",
     "uninstallAgyNote": "Antigravity는 Windows 앱입니다. Windows \"앱\"을 열어 거기에서 제거하세요. 일부 설정은 남을 수 있습니다.",
-    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%Drael on Windows, ~/.drael elsewhere).",
+    "uninstallDraelNote": "Uses Drael's own uninstaller. It removes the per-user install folder (%LOCALAPPDATA%\\Drael on Windows, ~/.drael elsewhere).",
     "appTheme": "인터페이스 테마",
     "themeLight": "밝게",
     "themeDark": "어둡게",

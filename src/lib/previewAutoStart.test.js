@@ -107,4 +107,11 @@ describe('decideAutoStart com auto-start desligado', () => {
       decideAutoStart({ ...NEXT, isElectron: true, running: true, statusUrl: 'http://x' }).action,
     ).toBe('show');
   });
+
+  it('servidor subido na mão que caiu: o re-run mantém o log do erro', () => {
+    const base = { ...NEXT, running: false, handled: true, sameProject: true };
+    expect(decideAutoStart({ ...base, isElectron: true }).action).toBe('keep');
+    expect(decideAutoStart({ ...base, autoStart: false }).action).toBe('keep');
+    expect(decideAutoStart({ ...base, isElectron: true, sameProject: false }).action).toBe('empty');
+  });
 });
