@@ -16,16 +16,16 @@ const REHYPE_PLUGINS = [[rehypeHighlight, { detect: true, ignoreMissing: true }]
 
 const COMPONENTS = {
   h1: ({ node, ...p }) => (
-    <h1 className="mb-2 mt-3 text-[16px] font-semibold text-foreground first:mt-0" {...p} />
+    <h1 className="mb-2 mt-3 text-[1.23em] font-semibold text-foreground first:mt-0" {...p} />
   ),
   h2: ({ node, ...p }) => (
-    <h2 className="mb-1.5 mt-3 text-[14.5px] font-semibold text-foreground first:mt-0" {...p} />
+    <h2 className="mb-1.5 mt-3 text-[1.115em] font-semibold text-foreground first:mt-0" {...p} />
   ),
   h3: ({ node, ...p }) => (
-    <h3 className="mb-1 mt-2.5 text-[13.5px] font-semibold text-primary-ink first:mt-0" {...p} />
+    <h3 className="mb-1 mt-2.5 text-[1.04em] font-semibold text-primary-ink first:mt-0" {...p} />
   ),
   h4: ({ node, ...p }) => (
-    <h4 className="mb-1 mt-2 text-[13px] font-semibold text-primary-ink first:mt-0" {...p} />
+    <h4 className="mb-1 mt-2 text-[1em] font-semibold text-primary-ink first:mt-0" {...p} />
   ),
   p: ({ node, ...p }) => <p className="my-2 first:mt-0 last:mb-0" {...p} />,
   strong: ({ node, ...p }) => <strong className="font-semibold text-foreground" {...p} />,
@@ -61,7 +61,7 @@ const COMPONENTS = {
   code: ({ node, inline, className, children, ...p }) =>
     inline ? (
       <code
-        className="rounded bg-muted-foreground/15 px-1 py-0.5 font-mono text-[12px] text-foreground"
+        className="rounded bg-muted-foreground/15 px-1 py-0.5 font-mono text-[0.923em] text-foreground"
         {...p}
       >
         {children}
@@ -73,13 +73,13 @@ const COMPONENTS = {
     ),
   pre: ({ node, ...p }) => (
     <pre
-      className="my-2.5 overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-[12px] leading-relaxed"
+      className="my-2.5 overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-[0.923em] leading-relaxed"
       {...p}
     />
   ),
   table: ({ node, ...p }) => (
     <div className="my-2.5 overflow-x-auto">
-      <table className="w-full border-collapse text-[12.5px]" {...p} />
+      <table className="w-full border-collapse text-[0.96em]" {...p} />
     </div>
   ),
   th: ({ node, ...p }) => (
@@ -105,9 +105,12 @@ const COMPONENTS = {
 // `text-foreground` no lugar do `text-muted-foreground` padrão do "Novidades".
 // memo: o preview de markdown fica dentro do PreviewPanel, que re-renderiza por muitos
 // motivos alheios ao texto. Sem o memo, cada um deles reprocessava o markdown inteiro.
-export default memo(function Markdown({ text, className }) {
+export default memo(function Markdown({ text, className, style }) {
   return (
-    <div className={cn('md-body text-[13px] leading-relaxed text-muted-foreground', className)}>
+    <div
+      className={cn('md-body text-[13px] leading-relaxed text-muted-foreground', className)}
+      style={style}
+    >
       <ReactMarkdown
         remarkPlugins={REMARK_PLUGINS}
         rehypePlugins={REHYPE_PLUGINS}

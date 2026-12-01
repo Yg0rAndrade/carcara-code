@@ -401,6 +401,8 @@ export function PreviewPanel({
   const [openRequest, setOpenRequest] = useState(null); // { path, name, seq } — abrir arquivo na aba Código (paleta)
   const openSeqRef = useRef(0);
   const [mode, setMode] = useState('empty'); // empty | log | web
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   const [scaffoldProbe, setScaffoldProbe] = useState(null); // { scaffoldable, junk } | null
   const [url, setUrl] = useState('');
   const [termOpen, setTermOpen] = useState(false);
@@ -1784,10 +1786,14 @@ export function PreviewPanel({
     [refreshTabBar],
   );
 
+  // Só existe com um site na tela. Sem site (app Electron, servidor parado, log de boot)
+  // a "home" era `about:blank`: a aba nascia branca, ESCONDIA a tela do projeto, e sem
+  // a tira de abas (só aparece com 2+) não havia como voltar (relato da 0.1.19).
   const newTab = useCallback(() => {
     const p = activePathRef.current;
-    if (!p) return;
-    const home = urlsRef.current.get(p) || activeTabOf(p)?.url || 'about:blank';
+    if (!p || modeRef.current !== 'web') return;
+    const home = urlsRef.current.get(p) || activeTabOf(p)?.url;
+    if (!home) return;
     const tab = createTab(p, home, { activate: true });
     setUrl(tab.url);
     setMode('web');
@@ -2264,7 +2270,7 @@ export function PreviewPanel({
                 {/* Nova guia colada na barra de URL (ao lado do "abrir no navegador"),
                     mais discreto que no grupo voltar/avançar. A tira de abas só aparece
                     com 2+ páginas, então sem este botão não havia como abrir a segunda. */}
-                <ToolButton onClick={newTab} title={t('preview.tab_new')}>
+                <ToolButton onClick={newTab} disabled={mode !== 'web'} title={t('preview.tab_new')}>
                   <Plus />
                 </ToolButton>
                 <ToolButton

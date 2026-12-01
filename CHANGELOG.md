@@ -3,6 +3,21 @@
 Notas de versão do Carcará Code. As versões seguem versionamento semântico
 (`MAJOR.MINOR.PATCH`), da mais nova para a mais antiga.
 
+## [Unreleased]
+
+### Adicionado
+
+- **Zoom próprio no leitor de Markdown:** botões `A−` / `100%` / `A+` (e Ctrl + roda do
+  mouse em cima do texto) aumentam só o `.md`, sem mexer no tamanho do app. Fica salvo.
+- **Modos de leitura do Markdown:** Compacto (o de sempre), Leitura (letra maior e
+  serifada, coluna de ~70 caracteres) e Largo (largura toda, bom pra tabelas).
+
+### Corrigido
+
+- **Nova guia sem site na tela** (app Electron, servidor parado) abria uma aba
+  `about:blank` que escondia a tela do projeto, sem jeito de voltar. O botão agora só
+  funciona com um site aberto.
+
 ## [0.1.19] — 2026-11-28
 
 ### Adicionado

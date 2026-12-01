@@ -83,8 +83,8 @@ import { toast } from '@/lib/toast';
 import { MOVE_MIME } from '@/lib/dragPaths.js';
 import { normalizeRect, rectsIntersect } from '@/lib/marquee.js';
 
-// Preview de markdown renderizado (react-markdown + GFM + highlight), sob demanda.
-const Markdown = lazy(() => import('./Markdown.jsx'));
+// Leitor de markdown renderizado (zoom próprio + modos de leitura), sob demanda.
+const MdReader = lazy(() => import('./MdReader.jsx'));
 // Visualizador read-only de planilhas (.xlsx/.xlsm), sob demanda.
 const XlsxViewer = lazy(() => import('./XlsxViewer.jsx'));
 // Visualizador read-only de HTML (webview), sob demanda.
@@ -1620,17 +1620,15 @@ export function CodeView({ active, openRequest, visible = true }) {
               <HtmlViewer path={activeTab.path} />
             </Suspense>
           ) : mdPreview ? (
-            <div className="absolute inset-0 overflow-y-auto px-8 py-6">
-              <div className="mx-auto max-w-3xl">
-                <Suspense
-                  fallback={
-                    <div className="text-sm text-muted-foreground">{t('code.loading_preview')}</div>
-                  }
-                >
-                  <Markdown text={activeTab.content} />
-                </Suspense>
-              </div>
-            </div>
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                  {t('code.loading_preview')}
+                </div>
+              }
+            >
+              <MdReader text={activeTab.content} />
+            </Suspense>
           ) : activeTab && isEnvFile(activeTab.name) && !envRaw ? (
             <EnvEditor
               value={activeTab.content}
