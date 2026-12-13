@@ -939,7 +939,7 @@ export default function App() {
           className={cn(
             // A aba inteira pega o arraste (o mousedown sobe pra divisória), não só a linha
             // de 1px: ao lado do site a metade da área de pegar da linha nem recebe o mouse.
-            'absolute z-20 grid h-8 w-3 -translate-y-1/2 cursor-col-resize place-items-center border bg-card text-muted-foreground shadow-sm transition-colors [&_svg]:size-3 [[data-resize-handle-state=drag]>&]:text-primary [[data-resize-handle-state=hover]>&]:text-primary',
+            'absolute z-20 grid h-8 w-3 -translate-y-1/2 cursor-col-resize place-items-center border bg-card text-muted-foreground shadow-sm transition-colors [&_svg]:size-3 [[data-resize-handle-state=drag]>&]:text-primary-ink [[data-resize-handle-state=hover]>&]:text-primary-ink',
             'top-1/2',
             claudeLeft ? 'right-0 rounded-l-md border-r-0' : 'left-0 rounded-r-md border-l-0',
           )}

@@ -5,6 +5,8 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
 
 ## [Unreleased]
 
+## [0.1.20] — 2026-12-12
+
 ### Adicionado
 
 - **Zoom próprio no leitor de Markdown:** lupas de aumentar/diminuir e `100%` (e Ctrl +
@@ -36,6 +38,8 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
 - **Nova guia sem site na tela** (app Electron, servidor parado) abria uma aba
   `about:blank` que escondia a tela do projeto, sem jeito de voltar. O botão agora só
   funciona com um site aberto.
+- **Instalar as dependências no Node 26** deixava o Electron pela metade, sem avisar, e o
+  `npm run start` não achava o `electron` (só para quem roda o código-fonte).
 
 ## [0.1.19] — 2026-11-28
 

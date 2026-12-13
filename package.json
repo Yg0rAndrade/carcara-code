@@ -1,6 +1,6 @@
 {
   "name": "carcara-code",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "description": "IDE minimalista para o Claude Code — cara de Lovable",
   "main": "main.js",
   "desktopName": "CarcaraCode.desktop",
@@ -198,6 +198,11 @@
     "tailwindcss-animate": "^1.0.7",
     "tldraw": "^5.1.1",
     "xlsx": "^0.18.5"
+  },
+  "overrides": {
+    "extract-zip": {
+      "yauzl": "^3.0.0"
+    }
   },
   "allowScripts": {
     "canvas@3.2.3": true,
