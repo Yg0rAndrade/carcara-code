@@ -37,6 +37,7 @@ const carcara = require('./electron/carcara/manager.cjs');
 const todosCore = require('./electron/claude-todos-core.cjs');
 const { initUpdater } = require('./electron/updater.cjs');
 const { makePreviewViews, registerPreviewViewIpc } = require('./electron/preview-views.cjs');
+const { makeHttpAuth } = require('./electron/http-auth.cjs');
 const phpRuntime = require('./electron/php-runtime.cjs');
 const runCommand = require('./electron/run-command.cjs');
 const { reconcile: reconcileRail } = require('./electron/rail-core.cjs');
@@ -510,7 +511,22 @@ app.on('web-contents-created', (_event, contents) => {
   attachBrowserChrome(contents);
 });
 
+// Site que pede usuário e senha por HTTP (401 Basic/Digest). Ver electron/http-auth.cjs.
+const httpAuth = makeHttpAuth({
+  send: (channel, payload) => safeSend(channel, payload),
+  focusApp: () => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.focus();
+  },
+});
+ipcMain.on('http-auth:answer', (_e, reply) => httpAuth.answer(reply));
+ipcMain.on('http-auth:reset', (_e, { webContentsId }) => {
+  const wc = webContents.fromId(webContentsId);
+  if (wc) httpAuth.reset(wc).catch(() => {});
+});
+
 function attachBrowserChrome(contents) {
+  httpAuth.attach(contents);
+
   // Menu de contexto (botão direito) com as opções de um navegador.
   contents.on('context-menu', (_e, params) => {
     const can = params.editFlags;
@@ -682,7 +698,12 @@ ipcMain.on('devtools:dock', (_e, { previewId, devtoolsId }) => {
     try {
       if (target.debugger.isAttached()) target.debugger.detach();
     } catch {}
-    target.openDevTools();
+    // `mode: 'detach'` é OBRIGATÓRIO com host próprio (é o que o exemplo do Electron usa). Sem
+    // `mode`, uma WebContentsView herda o encaixe padrão/salvo do Chromium ('undocked',
+    // 'bottom'…), que abre a janela nativa "DevTools" e rouba o frontend do host: janela
+    // branca solta + painel preto (09/12). O <webview> não sofria disso porque o Electron
+    // força 'detach' para ele. Provado em scripts/preview-view-smoke.cjs (passo 6).
+    target.openDevTools({ mode: 'detach' });
     docked = { previewId, devtoolsId };
     host.once('destroyed', () => {
       if (docked && docked.devtoolsId === devtoolsId) docked = null;

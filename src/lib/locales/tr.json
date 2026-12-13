@@ -101,6 +101,7 @@
     "remove_button": "Kaldır",
     "move_claude_tooltip": "Claude'u diğer tarafa taşımak için sürükle",
     "drag_open_preview": "Önizlemeyi geri getirmek için sürükleyin",
+    "drag_open_chat": "Sohbeti geri getirmek için sürükleyin",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Güvenli mod",
     "md_toggle_edit": "Markdown'ı düzenle",
     "md_toggle_preview": "İşlenmiş halini görüntüle",
-    "md_mode_compact": "Kompakt",
-    "md_mode_reading": "Okuma (büyük yazı, dar sütun)",
-    "md_mode_wide": "Geniş (tam genişlik)",
-    "md_zoom_in": "Metni büyüt (Ctrl + tekerlek)",
-    "md_zoom_out": "Metni küçült (Ctrl + tekerlek)",
+    "md_theme_dark": "Karanlık modda oku",
+    "md_theme_light": "Aydınlık modda oku",
+    "md_zoom_in": "Yakınlaştır (Ctrl + tekerlek)",
+    "md_zoom_out": "Uzaklaştır (Ctrl + tekerlek)",
     "md_zoom_reset": "%100'e dön",
     "md_button_edit": "Düzenle",
     "md_button_preview": "Önizleme",
@@ -1014,5 +1014,16 @@
     "projects": "Projeler",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Oturum aç",
+    "message": "{host} kullanıcı adı ve parola istiyor.",
+    "proxy_message": "{host} proxy sunucusu kullanıcı adı ve parola istiyor.",
+    "username": "Kullanıcı adı",
+    "password": "Parola",
+    "sign_in": "Oturum aç",
+    "failed": "Kullanıcı adı veya parola yanlış. Tekrar deneyin.",
+    "insecure": "Bu siteye bağlantınız güvenli değil: parola şifrelenmeden gönderilir.",
+    "change": "Bu sitenin kullanıcı adını ve parolasını değiştir"
   }
 }

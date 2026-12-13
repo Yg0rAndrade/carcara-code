@@ -101,6 +101,7 @@
     "remove_button": "Verwijderen",
     "move_claude_tooltip": "Sleep om Claude naar de andere kant te verplaatsen",
     "drag_open_preview": "Sleep om de preview weer te openen",
+    "drag_open_chat": "Sleep om de chat weer te openen",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Veilige modus",
     "md_toggle_edit": "De markdown bewerken",
     "md_toggle_preview": "Weergegeven bekijken",
-    "md_mode_compact": "Compact",
-    "md_mode_reading": "Lezen (grotere letters, smalle kolom)",
-    "md_mode_wide": "Breed (volledige breedte)",
-    "md_zoom_in": "Tekst groter (Ctrl + scrollwiel)",
-    "md_zoom_out": "Tekst kleiner (Ctrl + scrollwiel)",
+    "md_theme_dark": "Lezen in donkere modus",
+    "md_theme_light": "Lezen in lichte modus",
+    "md_zoom_in": "Inzoomen (Ctrl + scrollwiel)",
+    "md_zoom_out": "Uitzoomen (Ctrl + scrollwiel)",
     "md_zoom_reset": "Terug naar 100%",
     "md_button_edit": "Bewerken",
     "md_button_preview": "Voorbeeld",
@@ -1014,5 +1014,16 @@
     "projects": "Projecten",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Inloggen",
+    "message": "{host} vraagt om een gebruikersnaam en wachtwoord.",
+    "proxy_message": "De proxy {host} vraagt om een gebruikersnaam en wachtwoord.",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "sign_in": "Inloggen",
+    "failed": "Onjuiste gebruikersnaam of onjuist wachtwoord. Probeer het opnieuw.",
+    "insecure": "De verbinding met deze site is niet veilig: het wachtwoord wordt onversleuteld verzonden.",
+    "change": "Gebruikersnaam en wachtwoord van deze site wijzigen"
   }
 }

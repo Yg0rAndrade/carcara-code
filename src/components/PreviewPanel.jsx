@@ -10,6 +10,7 @@ import {
   Camera,
   Crop,
   ExternalLink,
+  KeyRound,
   Monitor,
   Plus,
   Globe,
@@ -770,6 +771,19 @@ export function PreviewPanel({
       } catch {}
       if (activeId != null && id === activeId) setWebFocused(focused);
     });
+  }, []);
+
+  // Abas cujo site usa login HTTP (vem do main): mostram o botão de trocar a senha.
+  const [authSites, setAuthSites] = useState(() => new Set());
+  useEffect(() => {
+    return window.api.on('http-auth:site', ({ webContentsId, uses }) =>
+      setAuthSites((prev) => {
+        const next = new Set(prev);
+        if (uses) next.add(webContentsId);
+        else next.delete(webContentsId);
+        return next;
+      }),
+    );
   }, []);
 
   // Some com a borda ao trocar de projeto ou sair do preview/site (o foco antigo
@@ -1947,6 +1961,11 @@ export function PreviewPanel({
   const openInBrowser = () => {
     if (mode === 'web' && url) window.api.openExternal(url);
   };
+  let siteId = null;
+  try {
+    siteId = (active && activeWebviewOf(active.path)?.getWebContentsId()) ?? null;
+  } catch {}
+  const siteUsesAuth = mode === 'web' && authSites.has(siteId);
   // Trava contra clique repetido: parar/reiniciar mexem no mesmo servidor, então
   // enquanto uma operação está rodando, as outras são ignoradas. Por mais que
   // cliquem 10x num segundo, só a primeira vale; as demais voltam na hora. É um
@@ -2237,7 +2256,8 @@ export function PreviewPanel({
                   spellCheck={false}
                   placeholder={t('preview.url_placeholder')}
                   className={cn(
-                    'h-8 pl-8 pr-8 font-mono text-xs',
+                    'h-8 pl-8 font-mono text-xs',
+                    siteUsesAuth ? 'pr-14' : 'pr-8',
                     // Foco DENTRO do site → Ctrl +/- zooma o site, não o app. Antes era um anel
                     // por cima do site; a WebContentsView desenha por cima do DOM, então o
                     // aviso mora aqui na barra.
@@ -2254,6 +2274,17 @@ export function PreviewPanel({
                     t={t}
                     className="absolute inset-0 z-10"
                   />
+                )}
+                {siteUsesAuth && (
+                  <button
+                    type="button"
+                    onClick={() => window.api.httpAuthReset(siteId)}
+                    title={t('httpAuth.change')}
+                    aria-label={t('httpAuth.change')}
+                    className="absolute right-7 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-[14px]"
+                  >
+                    <KeyRound />
+                  </button>
                 )}
                 <button
                   type="button"

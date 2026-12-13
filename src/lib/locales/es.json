@@ -101,6 +101,7 @@
     "remove_button": "Quitar",
     "move_claude_tooltip": "Arrastra para mover Claude al otro lado",
     "drag_open_preview": "Arrastra para volver a abrir la vista previa",
+    "drag_open_chat": "Arrastra para volver a abrir el chat",
     "width_phone": "móvil",
     "width_tablet": "tableta",
     "width_desktop": "escritorio"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Modo seguro",
     "md_toggle_edit": "Editar el markdown",
     "md_toggle_preview": "Ver renderizado",
-    "md_mode_compact": "Compacto",
-    "md_mode_reading": "Lectura (letra más grande, columna estrecha)",
-    "md_mode_wide": "Ancho (todo el ancho)",
-    "md_zoom_in": "Agrandar el texto (Ctrl + rueda)",
-    "md_zoom_out": "Reducir el texto (Ctrl + rueda)",
+    "md_theme_dark": "Leer en modo oscuro",
+    "md_theme_light": "Leer en modo claro",
+    "md_zoom_in": "Acercar (Ctrl + rueda)",
+    "md_zoom_out": "Alejar (Ctrl + rueda)",
     "md_zoom_reset": "Volver al 100%",
     "md_button_edit": "Editar",
     "md_button_preview": "Vista previa",
@@ -1014,5 +1014,16 @@
     "projects": "Proyectos",
     "hide_rail": "Contraer barra lateral",
     "show_rail": "Mostrar barra lateral"
+  },
+  "httpAuth": {
+    "title": "Iniciar sesión",
+    "message": "{host} requiere usuario y contraseña.",
+    "proxy_message": "El proxy {host} requiere usuario y contraseña.",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "sign_in": "Iniciar sesión",
+    "failed": "Usuario o contraseña incorrectos. Inténtalo de nuevo.",
+    "insecure": "La conexión con este sitio no es segura: la contraseña se envía sin cifrar.",
+    "change": "Cambiar el usuario y la contraseña de este sitio"
   }
 }

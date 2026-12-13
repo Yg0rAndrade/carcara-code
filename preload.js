@@ -337,6 +337,10 @@ contextBridge.exposeInMainWorld('api', {
     // Fator de zoom da janela do app: px CSS do renderer → DIP da janela (bounds da view).
     zoomFactor: () => webFrame.getZoomFactor(),
   },
+  // Login HTTP de um site do Preview: { id, username, password }, ou só { id } = cancelar.
+  httpAuthAnswer: (reply) => ipcRenderer.send('http-auth:answer', reply),
+  // Esquece a senha lembrada e recarrega o site, que pergunta de novo.
+  httpAuthReset: (webContentsId) => ipcRenderer.send('http-auth:reset', { webContentsId }),
   dockDevTools: (previewId, devtoolsId) =>
     ipcRenderer.send('devtools:dock', { previewId, devtoolsId }),
   undockDevTools: (previewId) => ipcRenderer.send('devtools:undock', { previewId }),

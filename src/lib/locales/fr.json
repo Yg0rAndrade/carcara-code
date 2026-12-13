@@ -101,6 +101,7 @@
     "remove_button": "Retirer",
     "move_claude_tooltip": "Glissez pour déplacer Claude de l'autre côté",
     "drag_open_preview": "Faites glisser pour rouvrir l'aperçu",
+    "drag_open_chat": "Faites glisser pour rouvrir le chat",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Mode sécurisé",
     "md_toggle_edit": "Modifier le markdown",
     "md_toggle_preview": "Voir le rendu",
-    "md_mode_compact": "Compact",
-    "md_mode_reading": "Lecture (texte plus grand, colonne étroite)",
-    "md_mode_wide": "Large (toute la largeur)",
-    "md_zoom_in": "Agrandir le texte (Ctrl + molette)",
-    "md_zoom_out": "Réduire le texte (Ctrl + molette)",
+    "md_theme_dark": "Lire en mode sombre",
+    "md_theme_light": "Lire en mode clair",
+    "md_zoom_in": "Zoom avant (Ctrl + molette)",
+    "md_zoom_out": "Zoom arrière (Ctrl + molette)",
     "md_zoom_reset": "Revenir à 100 %",
     "md_button_edit": "Modifier",
     "md_button_preview": "Aperçu",
@@ -1014,5 +1014,16 @@
     "projects": "Projets",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Se connecter",
+    "message": "{host} demande un nom d'utilisateur et un mot de passe.",
+    "proxy_message": "Le proxy {host} demande un nom d'utilisateur et un mot de passe.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "sign_in": "Se connecter",
+    "failed": "Nom d'utilisateur ou mot de passe incorrect. Réessayez.",
+    "insecure": "La connexion à ce site n'est pas sécurisée : le mot de passe est envoyé sans chiffrement.",
+    "change": "Changer le nom d'utilisateur et le mot de passe de ce site"
   }
 }

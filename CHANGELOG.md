@@ -7,13 +7,32 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
 
 ### Adicionado
 
-- **Zoom próprio no leitor de Markdown:** botões `A−` / `100%` / `A+` (e Ctrl + roda do
-  mouse em cima do texto) aumentam só o `.md`, sem mexer no tamanho do app. Fica salvo.
-- **Modos de leitura do Markdown:** Compacto (o de sempre), Leitura (letra maior e
-  serifada, coluna de ~70 caracteres) e Largo (largura toda, bom pra tabelas).
+- **Zoom próprio no leitor de Markdown:** lupas de aumentar/diminuir e `100%` (e Ctrl +
+  roda do mouse em cima do texto) mudam só o `.md`, sem mexer no tamanho do app. O texto
+  agora ocupa a largura toda. Fica salvo.
+- **Tema próprio no leitor de Markdown:** um botão lê o `.md` no escuro com o app no
+  claro (e vice-versa); apertar de novo volta a seguir o tema do app.
+
+### Alterado
+
+- **Tema escuro por padrão** numa instalação nova. Quem já escolheu um tema continua nele.
 
 ### Corrigido
 
+- **Site que pede usuário e senha** (login HTTP, a janelinha do navegador) mostrava só o erro
+  "Missing username and password" no Preview. Agora o app pergunta, avisa se a senha estiver
+  errada e lembra o login até ser fechado, separado por projeto. A chave na barra de URL
+  troca o usuário e a senha.
+- **Preview em 100% da largura não voltava pela divisória:** com o Chat recolhido a alça
+  sumia. Agora a linha fica na borda e arrastá-la pro lado abre o Chat; arrastar de volta
+  fecha. Recolhido, a aba da divisória sai de cena (sobrava um pedaço espiando), e com o
+  rail ao lado fica uma linha só: a largura do rail se ajusta com o Chat aberto, pela aba
+  centrada entre os dois. A aba do rail deixou de ficar com metade atrás do site.
+- **Sem projeto aberto, arrastar a divisória fazia a tela piscar** (o app reabria o Chat
+  à força enquanto você arrastava). Agora o layout se comporta igual com ou sem projeto.
+- **DevTools (F12) abria numa janela "DevTools" branca e solta**, com o painel encaixado
+  preto e sem funcionar (motor novo do Preview). Agora abre encaixado ao lado do site, de
+  primeira, pelo F12, pelo botão ou pelo "Inspecionar elemento".
 - **Nova guia sem site na tela** (app Electron, servidor parado) abria uma aba
   `about:blank` que escondia a tela do projeto, sem jeito de voltar. O botão agora só
   funciona com um site aberto.

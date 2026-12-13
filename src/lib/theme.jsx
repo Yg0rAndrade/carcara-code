@@ -225,7 +225,8 @@ const ThemeCtx = createContext({
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('theme');
-    return THEMES[saved] ? saved : 'light';
+    // Instalação nova abre no escuro (pedido de 09/12: é o tema mais bonito do app).
+    return THEMES[saved] ? saved : 'dark';
   });
   const [terminalAppearance, setTerminalAppearance] = useState(
     () => localStorage.getItem('terminalAppearance') || 'auto',

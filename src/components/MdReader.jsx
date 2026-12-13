@@ -1,27 +1,29 @@
-// Leitor de .md (o preview renderizado do editor de código), com zoom PRÓPRIO e modos de
-// leitura numa barrinha no canto. O zoom só mexe no Markdown: a interface do app continua
-// do tamanho que estava. Ctrl+roda do mouse em cima do texto também zooma.
+// Leitor de .md (o preview renderizado do editor de código), com zoom e tema PRÓPRIOS
+// numa barrinha no topo. O zoom só mexe no Markdown (a interface do app continua do
+// tamanho que estava) e o tema deixa ler no escuro com o app no claro, e vice-versa.
+// Ctrl+roda do mouse em cima do texto também zooma.
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { AArrowDown, AArrowUp, BookOpen, Columns2, Rows3 } from 'lucide-react';
+import { Moon, Sun, ZoomIn, ZoomOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useT } from '@/lib/i18n';
-import { readMdPrefs, saveMdPrefs, stepMdScale, mdReaderStyles } from '@/lib/mdReader';
+import { useTheme } from '@/lib/theme.jsx';
+import {
+  readMdPrefs,
+  saveMdPrefs,
+  stepMdScale,
+  mdFamily,
+  toggleMdTheme,
+  mdFontSize,
+} from '@/lib/mdReader';
 
 const Markdown = lazy(() => import('./Markdown.jsx'));
 
-const MODES = [
-  { id: 'compact', icon: Rows3, label: 'code.md_mode_compact' },
-  { id: 'reading', icon: BookOpen, label: 'code.md_mode_reading' },
-  { id: 'wide', icon: Columns2, label: 'code.md_mode_wide' },
-];
-
-function ToolButton({ active, className, ...p }) {
+function ToolButton({ className, ...p }) {
   return (
     <button
       type="button"
       className={cn(
         'flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40',
-        active && 'bg-accent text-foreground',
         className,
       )}
       {...p}
@@ -31,6 +33,7 @@ function ToolButton({ active, className, ...p }) {
 
 export default function MdReader({ text }) {
   const t = useT();
+  const { isDark } = useTheme();
   const [prefs, setPrefs] = useState(readMdPrefs);
   const scrollRef = useRef(null);
 
@@ -60,30 +63,27 @@ export default function MdReader({ text }) {
     return () => el.removeEventListener('wheel', onWheel);
   }, [zoom]);
 
-  const styles = mdReaderStyles(prefs);
+  // `.light`/`.dark` no wrapper reescrevem os tokens de cor pra subárvore inteira (mesmo
+  // esquema do terminal com tema próprio, ver DESAFIOS "Dois temas independentes").
+  const family = mdFamily(prefs.theme, isDark);
   const pct = Math.round(prefs.scale * 100);
 
   return (
-    <div className="absolute inset-0 flex flex-col">
+    <div className={cn(family, 'absolute inset-0 flex flex-col bg-background text-foreground')}>
       <div className="flex shrink-0 items-center justify-end gap-0.5 border-b border-border px-2 py-1">
-        {MODES.map((m) => (
-          <ToolButton
-            key={m.id}
-            active={prefs.mode === m.id}
-            aria-pressed={prefs.mode === m.id}
-            title={t(m.label)}
-            onClick={() => update((cur) => ({ ...cur, mode: m.id }))}
-          >
-            <m.icon className="size-3.5" />
-          </ToolButton>
-        ))}
+        <ToolButton
+          title={family === 'dark' ? t('code.md_theme_light') : t('code.md_theme_dark')}
+          onClick={() => update((cur) => ({ ...cur, theme: toggleMdTheme(cur.theme, isDark) }))}
+        >
+          {family === 'dark' ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+        </ToolButton>
         <span className="mx-1.5 h-4 w-px bg-border" />
         <ToolButton
           title={t('code.md_zoom_out')}
           disabled={prefs.scale === stepMdScale(prefs.scale, 'out')}
           onClick={() => zoom('out')}
         >
-          <AArrowDown className="size-4" />
+          <ZoomOut className="size-3.5" />
         </ToolButton>
         <ToolButton
           title={t('code.md_zoom_reset')}
@@ -97,19 +97,17 @@ export default function MdReader({ text }) {
           disabled={prefs.scale === stepMdScale(prefs.scale, 'in')}
           onClick={() => zoom('in')}
         >
-          <AArrowUp className="size-4" />
+          <ZoomIn className="size-3.5" />
         </ToolButton>
       </div>
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-8 py-6">
-        <div className="mx-auto" style={styles.column}>
-          <Suspense
-            fallback={
-              <div className="text-sm text-muted-foreground">{t('code.loading_preview')}</div>
-            }
-          >
-            <Markdown text={text} style={styles.body} />
-          </Suspense>
-        </div>
+        <Suspense
+          fallback={
+            <div className="text-sm text-muted-foreground">{t('code.loading_preview')}</div>
+          }
+        >
+          <Markdown text={text} style={{ fontSize: mdFontSize(prefs.scale) }} />
+        </Suspense>
       </div>
     </div>
   );

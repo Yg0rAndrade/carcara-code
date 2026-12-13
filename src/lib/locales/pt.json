@@ -101,6 +101,7 @@
     "remove_button": "Remover",
     "move_claude_tooltip": "Arraste para mover o Claude de lado",
     "drag_open_preview": "Arraste para trazer o Preview de volta",
+    "drag_open_chat": "Arraste para trazer o Chat de volta",
     "width_phone": "celular",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Modo seguro",
     "md_toggle_edit": "Editar o markdown",
     "md_toggle_preview": "Visualizar renderizado",
-    "md_mode_compact": "Compacto",
-    "md_mode_reading": "Leitura (letra maior, coluna estreita)",
-    "md_mode_wide": "Largo (largura toda)",
-    "md_zoom_in": "Aumentar o texto (Ctrl + roda)",
-    "md_zoom_out": "Diminuir o texto (Ctrl + roda)",
+    "md_theme_dark": "Ler no escuro",
+    "md_theme_light": "Ler no claro",
+    "md_zoom_in": "Aumentar (Ctrl + roda)",
+    "md_zoom_out": "Diminuir (Ctrl + roda)",
     "md_zoom_reset": "Voltar a 100%",
     "md_button_edit": "Editar",
     "md_button_preview": "Visualizar",
@@ -1014,5 +1014,16 @@
     "projects": "Projetos",
     "hide_rail": "Recolher barra lateral",
     "show_rail": "Mostrar barra lateral"
+  },
+  "httpAuth": {
+    "title": "Fazer login",
+    "message": "{host} pede usuário e senha.",
+    "proxy_message": "O proxy {host} pede usuário e senha.",
+    "username": "Usuário",
+    "password": "Senha",
+    "sign_in": "Entrar",
+    "failed": "Usuário ou senha incorretos. Tente de novo.",
+    "insecure": "A conexão com este site não é segura: a senha vai sem criptografia.",
+    "change": "Trocar usuário e senha deste site"
   }
 }

@@ -101,6 +101,7 @@
     "remove_button": "Xóa",
     "move_claude_tooltip": "Kéo để chuyển Claude sang phía bên kia",
     "drag_open_preview": "Kéo để mở lại bản xem trước",
+    "drag_open_chat": "Kéo để mở lại khung chat",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Chế độ an toàn",
     "md_toggle_edit": "Chỉnh sửa markdown",
     "md_toggle_preview": "Xem bản dựng",
-    "md_mode_compact": "Gọn",
-    "md_mode_reading": "Đọc (chữ lớn hơn, cột hẹp)",
-    "md_mode_wide": "Rộng (toàn bộ chiều rộng)",
-    "md_zoom_in": "Phóng to chữ (Ctrl + con lăn)",
-    "md_zoom_out": "Thu nhỏ chữ (Ctrl + con lăn)",
+    "md_theme_dark": "Đọc ở chế độ tối",
+    "md_theme_light": "Đọc ở chế độ sáng",
+    "md_zoom_in": "Phóng to (Ctrl + con lăn)",
+    "md_zoom_out": "Thu nhỏ (Ctrl + con lăn)",
     "md_zoom_reset": "Về 100%",
     "md_button_edit": "Sửa",
     "md_button_preview": "Xem trước",
@@ -1014,5 +1014,16 @@
     "projects": "Dự án",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Đăng nhập",
+    "message": "{host} yêu cầu tên người dùng và mật khẩu.",
+    "proxy_message": "Proxy {host} yêu cầu tên người dùng và mật khẩu.",
+    "username": "Tên người dùng",
+    "password": "Mật khẩu",
+    "sign_in": "Đăng nhập",
+    "failed": "Tên người dùng hoặc mật khẩu không đúng. Hãy thử lại.",
+    "insecure": "Kết nối tới trang này không an toàn: mật khẩu được gửi không mã hóa.",
+    "change": "Đổi tên người dùng và mật khẩu của trang này"
   }
 }

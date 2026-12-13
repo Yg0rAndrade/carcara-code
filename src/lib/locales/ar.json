@@ -101,6 +101,7 @@
     "remove_button": "إزالة",
     "move_claude_tooltip": "اسحب لنقل Claude إلى الجهة الأخرى",
     "drag_open_preview": "اسحب لإعادة فتح المعاينة",
+    "drag_open_chat": "اسحب لإعادة فتح المحادثة",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "الوضع الآمن",
     "md_toggle_edit": "تحرير الـ markdown",
     "md_toggle_preview": "عرض بشكل نهائي",
-    "md_mode_compact": "مضغوط",
-    "md_mode_reading": "قراءة (خط أكبر، عمود ضيق)",
-    "md_mode_wide": "عريض (كامل العرض)",
-    "md_zoom_in": "تكبير النص (Ctrl + العجلة)",
-    "md_zoom_out": "تصغير النص (Ctrl + العجلة)",
+    "md_theme_dark": "القراءة في الوضع الداكن",
+    "md_theme_light": "القراءة في الوضع الفاتح",
+    "md_zoom_in": "تكبير (Ctrl + العجلة)",
+    "md_zoom_out": "تصغير (Ctrl + العجلة)",
     "md_zoom_reset": "العودة إلى 100%",
     "md_button_edit": "تحرير",
     "md_button_preview": "معاينة",
@@ -1014,5 +1014,16 @@
     "projects": "المشاريع",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "تسجيل الدخول",
+    "message": "يتطلب {host} اسم مستخدم وكلمة مرور.",
+    "proxy_message": "يتطلب الوكيل {host} اسم مستخدم وكلمة مرور.",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "sign_in": "تسجيل الدخول",
+    "failed": "اسم المستخدم أو كلمة المرور غير صحيحة. حاول مرة أخرى.",
+    "insecure": "اتصالك بهذا الموقع غير آمن: تُرسل كلمة المرور دون تشفير.",
+    "change": "تغيير اسم المستخدم وكلمة المرور لهذا الموقع"
   }
 }

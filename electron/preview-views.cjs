@@ -87,7 +87,7 @@ function navState(wc) {
 //  - send(channel, payload): manda pro renderer da janela
 //  - attachChrome(wc): dá "cara de navegador" (menu, F12, Ctrl+F, popups → aba…)
 function makePreviewViews({ WebContentsView, getWindow, send, attachChrome }) {
-  const reg = new Map(); // id -> { view, kind, projectPath }
+  const reg = new Map(); // id -> { view, kind, projectPath, visible }
 
   const emit = (id, type, extra) => send('preview-view:event', { id, type, ...extra });
 
@@ -136,7 +136,7 @@ function makePreviewViews({ WebContentsView, getWindow, send, attachChrome }) {
     view.setBackgroundColor(isDevtools ? '#1e1e1e' : '#ffffff');
     view.setVisible(false); // nasce escondida: o renderer mostra depois de dar os bounds
     win.contentView.addChildView(view);
-    reg.set(id, { view, kind, projectPath: projectPath || null });
+    reg.set(id, { view, kind, projectPath: projectPath || null, visible: false });
     if (!isDevtools) {
       wire(id, wc);
       try {
@@ -190,6 +190,7 @@ function makePreviewViews({ WebContentsView, getWindow, send, attachChrome }) {
   function setVisible(id, visible) {
     const entry = reg.get(id);
     if (!entry) return;
+    entry.visible = !!visible;
     try {
       entry.view.setVisible(!!visible);
     } catch {}
@@ -238,13 +239,12 @@ function makePreviewViews({ WebContentsView, getWindow, send, attachChrome }) {
   // Estado real de cada view (smoke/diagnóstico): visível? onde? de que tipo?
   function inspect() {
     return [...reg.entries()].map(([id, e]) => {
-      let visible = null;
       let bounds = null;
       try {
-        visible = typeof e.view.getVisible === 'function' ? e.view.getVisible() : null;
         bounds = e.view.getBounds();
       } catch {}
-      return { id, kind: e.kind, visible, bounds };
+      // O Electron 33 não tem View.getVisible(): vale o último setVisible.
+      return { id, kind: e.kind, visible: e.visible, bounds };
     });
   }
 

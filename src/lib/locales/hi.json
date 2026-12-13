@@ -101,6 +101,7 @@
     "remove_button": "हटाएँ",
     "move_claude_tooltip": "Claude को दूसरी ओर ले जाने के लिए खींचें",
     "drag_open_preview": "प्रीव्यू वापस लाने के लिए खींचें",
+    "drag_open_chat": "चैट वापस लाने के लिए खींचें",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "सुरक्षित मोड",
     "md_toggle_edit": "मार्कडाउन संपादित करें",
     "md_toggle_preview": "रेंडर किया हुआ देखें",
-    "md_mode_compact": "संक्षिप्त",
-    "md_mode_reading": "पढ़ना (बड़े अक्षर, पतला कॉलम)",
-    "md_mode_wide": "चौड़ा (पूरी चौड़ाई)",
-    "md_zoom_in": "टेक्स्ट बड़ा करें (Ctrl + व्हील)",
-    "md_zoom_out": "टेक्स्ट छोटा करें (Ctrl + व्हील)",
+    "md_theme_dark": "डार्क मोड में पढ़ें",
+    "md_theme_light": "लाइट मोड में पढ़ें",
+    "md_zoom_in": "ज़ूम इन (Ctrl + व्हील)",
+    "md_zoom_out": "ज़ूम आउट (Ctrl + व्हील)",
     "md_zoom_reset": "100% पर लौटें",
     "md_button_edit": "संपादित करें",
     "md_button_preview": "प्रीव्यू",
@@ -1014,5 +1014,16 @@
     "projects": "प्रोजेक्ट",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "साइन इन करें",
+    "message": "{host} को उपयोगकर्ता नाम और पासवर्ड चाहिए।",
+    "proxy_message": "प्रॉक्सी {host} को उपयोगकर्ता नाम और पासवर्ड चाहिए।",
+    "username": "उपयोगकर्ता नाम",
+    "password": "पासवर्ड",
+    "sign_in": "साइन इन करें",
+    "failed": "उपयोगकर्ता नाम या पासवर्ड गलत है। फिर से कोशिश करें।",
+    "insecure": "इस साइट से आपका कनेक्शन सुरक्षित नहीं है: पासवर्ड बिना एन्क्रिप्शन के भेजा जाता है।",
+    "change": "इस साइट का उपयोगकर्ता नाम और पासवर्ड बदलें"
   }
 }

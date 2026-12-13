@@ -1,20 +1,13 @@
 // Preferências do leitor de Markdown (o preview de .md no editor de código): zoom
-// PRÓPRIO e modo de leitura. Separado do zoom e do tamanho de texto do app de propósito:
-// ler um .md grande não pode obrigar a aumentar a interface inteira (pedido de 01/12/2026).
+// PRÓPRIO e tema próprio. Separados do zoom, do tamanho de texto e do tema do app de
+// propósito: ler um .md grande não pode obrigar a aumentar a interface inteira, e dá pra
+// ler no escuro com o app no claro (pedidos de 01/12/2026).
 //
+// Layout único: a tipografia "compacta" de sempre, ocupando a largura toda.
 // Fica no localStorage do app (preferência de quem usa, não do projeto nem do arquivo).
 export const MD_SCALE_STEPS = [0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
-
-// Modos: tamanho-base da letra, largura da coluna e entrelinha.
-// - compact: o visual de sempre (13px, coluna de 48rem).
-// - reading: letra maior e serifada, coluna de ~70 caracteres (cresce junto com o zoom).
-// - wide:    ocupa a largura toda, bom pra tabelas largas.
-export const MD_MODES = {
-  compact: { basePx: 13, maxWidth: '48rem', lineHeight: 1.625, serif: false },
-  reading: { basePx: 16, maxWidth: '70ch', lineHeight: 1.75, serif: true },
-  wide: { basePx: 14, maxWidth: 'none', lineHeight: 1.65, serif: false },
-};
-
+export const MD_THEMES = ['auto', 'light', 'dark'];
+const BASE_PX = 13;
 const KEY = 'mdReader';
 
 export function readMdPrefs(storage = globalThis.localStorage) {
@@ -23,13 +16,13 @@ export function readMdPrefs(storage = globalThis.localStorage) {
     raw = JSON.parse(storage?.getItem(KEY) || 'null');
   } catch {}
   const scale = MD_SCALE_STEPS.includes(raw?.scale) ? raw.scale : 1;
-  const mode = Object.hasOwn(MD_MODES, raw?.mode) ? raw.mode : 'compact';
-  return { scale, mode };
+  const theme = MD_THEMES.includes(raw?.theme) ? raw.theme : 'auto';
+  return { scale, theme };
 }
 
 export function saveMdPrefs(prefs, storage = globalThis.localStorage) {
   try {
-    storage?.setItem(KEY, JSON.stringify({ scale: prefs.scale, mode: prefs.mode }));
+    storage?.setItem(KEY, JSON.stringify({ scale: prefs.scale, theme: prefs.theme }));
   } catch {}
 }
 
@@ -41,18 +34,20 @@ export function stepMdScale(cur, dir) {
   return MD_SCALE_STEPS[Math.min(MD_SCALE_STEPS.length - 1, Math.max(0, j))];
 }
 
-// Estilos do wrapper do Markdown e da coluna. O tamanho multiplica também o
-// --text-scale do app (Configurações › Aparência), como o resto da interface.
-export function mdReaderStyles({ scale, mode }) {
-  const m = MD_MODES[mode] || MD_MODES.compact;
-  return {
-    column: { maxWidth: m.maxWidth },
-    body: {
-      fontSize: `calc(${m.basePx * scale}px * var(--text-scale, 1))`,
-      lineHeight: m.lineHeight,
-      ...(m.serif
-        ? { fontFamily: "Charter, 'Iowan Old Style', Georgia, Cambria, 'Times New Roman', serif" }
-        : null),
-    },
-  };
+// Família de cores efetiva do leitor: 'auto' segue o app.
+export function mdFamily(theme, appIsDark) {
+  if (theme === 'light' || theme === 'dark') return theme;
+  return appIsDark ? 'dark' : 'light';
+}
+
+// O botão inverte a família que está NA TELA. Se o resultado for igual ao do app, volta
+// pro 'auto' (assim o leitor torna a acompanhar quando o app trocar de tema).
+export function toggleMdTheme(theme, appIsDark) {
+  const next = mdFamily(theme, appIsDark) === 'dark' ? 'light' : 'dark';
+  return next === (appIsDark ? 'dark' : 'light') ? 'auto' : next;
+}
+
+// Tamanho da letra: multiplica também o --text-scale do app (Configurações › Aparência).
+export function mdFontSize(scale) {
+  return `calc(${BASE_PX * scale}px * var(--text-scale, 1))`;
 }

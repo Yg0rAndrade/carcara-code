@@ -101,6 +101,7 @@
     "remove_button": "削除",
     "move_claude_tooltip": "ドラッグして Claude を反対側へ移動",
     "drag_open_preview": "ドラッグしてプレビューを再表示",
+    "drag_open_chat": "ドラッグしてチャットを再表示",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "安全モード",
     "md_toggle_edit": "マークダウンを編集",
     "md_toggle_preview": "レンダリング表示",
-    "md_mode_compact": "コンパクト",
-    "md_mode_reading": "読書（大きな文字、狭い列）",
-    "md_mode_wide": "ワイド（全幅）",
-    "md_zoom_in": "文字を大きく（Ctrl + ホイール）",
-    "md_zoom_out": "文字を小さく（Ctrl + ホイール）",
+    "md_theme_dark": "ダークモードで読む",
+    "md_theme_light": "ライトモードで読む",
+    "md_zoom_in": "拡大（Ctrl + ホイール）",
+    "md_zoom_out": "縮小（Ctrl + ホイール）",
     "md_zoom_reset": "100% に戻す",
     "md_button_edit": "編集",
     "md_button_preview": "プレビュー",
@@ -1014,5 +1014,16 @@
     "projects": "プロジェクト",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "ログイン",
+    "message": "{host} にはユーザー名とパスワードが必要です。",
+    "proxy_message": "プロキシ {host} にはユーザー名とパスワードが必要です。",
+    "username": "ユーザー名",
+    "password": "パスワード",
+    "sign_in": "ログイン",
+    "failed": "ユーザー名またはパスワードが違います。もう一度お試しください。",
+    "insecure": "このサイトへの接続は安全ではありません。パスワードは暗号化されずに送信されます。",
+    "change": "このサイトのユーザー名とパスワードを変更"
   }
 }

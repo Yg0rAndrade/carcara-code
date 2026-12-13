@@ -101,6 +101,7 @@
     "remove_button": "Hapus",
     "move_claude_tooltip": "Seret untuk memindahkan Claude ke sisi lain",
     "drag_open_preview": "Seret untuk membuka Pratinjau lagi",
+    "drag_open_chat": "Seret untuk membuka Chat lagi",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Mode aman",
     "md_toggle_edit": "Sunting markdown",
     "md_toggle_preview": "Lihat hasil render",
-    "md_mode_compact": "Ringkas",
-    "md_mode_reading": "Membaca (huruf lebih besar, kolom sempit)",
-    "md_mode_wide": "Lebar (selebar penuh)",
-    "md_zoom_in": "Perbesar teks (Ctrl + roda)",
-    "md_zoom_out": "Perkecil teks (Ctrl + roda)",
+    "md_theme_dark": "Baca dalam mode gelap",
+    "md_theme_light": "Baca dalam mode terang",
+    "md_zoom_in": "Perbesar (Ctrl + roda)",
+    "md_zoom_out": "Perkecil (Ctrl + roda)",
     "md_zoom_reset": "Kembali ke 100%",
     "md_button_edit": "Sunting",
     "md_button_preview": "Pratinjau",
@@ -1014,5 +1014,16 @@
     "projects": "Proyek",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Masuk",
+    "message": "{host} meminta nama pengguna dan kata sandi.",
+    "proxy_message": "Proxy {host} meminta nama pengguna dan kata sandi.",
+    "username": "Nama pengguna",
+    "password": "Kata sandi",
+    "sign_in": "Masuk",
+    "failed": "Nama pengguna atau kata sandi salah. Coba lagi.",
+    "insecure": "Koneksi ke situs ini tidak aman: kata sandi dikirim tanpa enkripsi.",
+    "change": "Ubah nama pengguna dan kata sandi situs ini"
   }
 }

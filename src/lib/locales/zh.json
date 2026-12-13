@@ -101,6 +101,7 @@
     "remove_button": "移除",
     "move_claude_tooltip": "拖动可将 Claude 移到另一侧",
     "drag_open_preview": "拖动以重新打开预览",
+    "drag_open_chat": "拖动以重新打开聊天",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "安全模式",
     "md_toggle_edit": "编辑 Markdown",
     "md_toggle_preview": "查看渲染效果",
-    "md_mode_compact": "紧凑",
-    "md_mode_reading": "阅读（字体更大，栏宽更窄）",
-    "md_mode_wide": "宽屏（全宽）",
-    "md_zoom_in": "放大文字（Ctrl + 滚轮）",
-    "md_zoom_out": "缩小文字（Ctrl + 滚轮）",
+    "md_theme_dark": "深色模式阅读",
+    "md_theme_light": "浅色模式阅读",
+    "md_zoom_in": "放大（Ctrl + 滚轮）",
+    "md_zoom_out": "缩小（Ctrl + 滚轮）",
     "md_zoom_reset": "恢复 100%",
     "md_button_edit": "编辑",
     "md_button_preview": "预览",
@@ -1014,5 +1014,16 @@
     "projects": "项目",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "登录",
+    "message": "{host} 要求输入用户名和密码。",
+    "proxy_message": "代理 {host} 要求输入用户名和密码。",
+    "username": "用户名",
+    "password": "密码",
+    "sign_in": "登录",
+    "failed": "用户名或密码错误,请重试。",
+    "insecure": "与此网站的连接不安全:密码将以未加密方式发送。",
+    "change": "更改此网站的用户名和密码"
   }
 }

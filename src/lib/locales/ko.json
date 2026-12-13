@@ -101,6 +101,7 @@
     "remove_button": "제거",
     "move_claude_tooltip": "드래그하여 Claude를 반대쪽으로 옮기세요",
     "drag_open_preview": "드래그해서 미리보기 다시 열기",
+    "drag_open_chat": "드래그해서 채팅 다시 열기",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "보안 모드",
     "md_toggle_edit": "마크다운 편집",
     "md_toggle_preview": "렌더링 보기",
-    "md_mode_compact": "간단히",
-    "md_mode_reading": "읽기 (큰 글자, 좁은 열)",
-    "md_mode_wide": "넓게 (전체 너비)",
-    "md_zoom_in": "글자 크게 (Ctrl + 휠)",
-    "md_zoom_out": "글자 작게 (Ctrl + 휠)",
+    "md_theme_dark": "어두운 모드로 읽기",
+    "md_theme_light": "밝은 모드로 읽기",
+    "md_zoom_in": "확대 (Ctrl + 휠)",
+    "md_zoom_out": "축소 (Ctrl + 휠)",
     "md_zoom_reset": "100%로 되돌리기",
     "md_button_edit": "편집",
     "md_button_preview": "미리보기",
@@ -1014,5 +1014,16 @@
     "projects": "프로젝트",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "로그인",
+    "message": "{host}에 사용자 이름과 비밀번호가 필요합니다.",
+    "proxy_message": "프록시 {host}에 사용자 이름과 비밀번호가 필요합니다.",
+    "username": "사용자 이름",
+    "password": "비밀번호",
+    "sign_in": "로그인",
+    "failed": "사용자 이름 또는 비밀번호가 올바르지 않습니다. 다시 시도하세요.",
+    "insecure": "이 사이트와의 연결은 안전하지 않습니다. 비밀번호가 암호화되지 않은 채 전송됩니다.",
+    "change": "이 사이트의 사용자 이름과 비밀번호 변경"
   }
 }

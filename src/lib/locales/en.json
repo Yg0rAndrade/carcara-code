@@ -101,6 +101,7 @@
     "remove_button": "Remove",
     "move_claude_tooltip": "Drag to move Claude to the other side",
     "drag_open_preview": "Drag to bring the Preview back",
+    "drag_open_chat": "Drag to bring the Chat back",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Secure mode",
     "md_toggle_edit": "Edit the markdown",
     "md_toggle_preview": "View rendered",
-    "md_mode_compact": "Compact",
-    "md_mode_reading": "Reading (larger type, narrow column)",
-    "md_mode_wide": "Wide (full width)",
-    "md_zoom_in": "Larger text (Ctrl + wheel)",
-    "md_zoom_out": "Smaller text (Ctrl + wheel)",
+    "md_theme_dark": "Read in dark mode",
+    "md_theme_light": "Read in light mode",
+    "md_zoom_in": "Zoom in (Ctrl + wheel)",
+    "md_zoom_out": "Zoom out (Ctrl + wheel)",
     "md_zoom_reset": "Reset to 100%",
     "md_button_edit": "Edit",
     "md_button_preview": "Preview",
@@ -1014,5 +1014,16 @@
     "projects": "Projects",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Sign in",
+    "message": "{host} requires a username and password.",
+    "proxy_message": "The proxy {host} requires a username and password.",
+    "username": "Username",
+    "password": "Password",
+    "sign_in": "Sign in",
+    "failed": "Incorrect username or password. Try again.",
+    "insecure": "Your connection to this site is not secure: the password is sent unencrypted.",
+    "change": "Change this site's username and password"
   }
 }

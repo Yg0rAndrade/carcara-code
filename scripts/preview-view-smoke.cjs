@@ -12,6 +12,8 @@
 // DevTools; fechar aba fecha a view; minimizar/restaurar volta animando; recarregar a página
 // do app não deixa view órfã; modo celular dá a largura do aparelho e (hover: none).
 //
+// Login HTTP (401 Basic): pergunta, avisa senha errada, entra com a certa e cancela.
+//
 // Uso: node scripts/preview-view-smoke.cjs [--engine=view|webview] [--keep]
 'use strict';
 
@@ -61,8 +63,18 @@ const port = Number(process.env.PORT) || 5599;
 const page = (title, body) => '<!doctype html><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title>' +
   '<body style="margin:0;font:16px sans-serif;height:3000px">' + body + '</body>';
+let pass = 'certa';
 http.createServer((req, res) => {
   res.setHeader('content-type', 'text/html; charset=utf-8');
+  if (req.url.startsWith('/pass/')) return res.end((pass = req.url.slice(6)));
+  if (req.url.startsWith('/auth')) {
+    if (req.headers.authorization !== 'Basic ' + Buffer.from('ygor:' + pass).toString('base64')) {
+      res.statusCode = 401;
+      res.setHeader('www-authenticate', 'Basic realm="' + req.url + '"');
+      return res.end('sem login');
+    }
+    return res.end(page('auth', '<h1>entrou</h1>'));
+  }
   if (req.url.startsWith('/two')) return res.end(page('two', '<h1>segunda</h1>'));
   res.end(page('one', '<h1 id="h">alfa beta alfa</h1><a id="blank" href="/two" target="_blank">nova</a>' +
     '<script>window.__raf=0;(function f(){window.__raf++;requestAnimationFrame(f)})();</script>'));
@@ -72,6 +84,14 @@ http.createServer((req, res) => {
 fs.writeFileSync(
   path.join(ud, 'config.json'),
   JSON.stringify({ setupDone: true, language: 'pt', projects: [proj], previewEngine: ENGINE }),
+);
+// Perfil "usado": o DevTools já foi desencaixado um dia (estado salvo pelo Chromium). O
+// openDevTools() sem `mode` herdava isso e abria a janela solta (bug de 09/12).
+fs.writeFileSync(
+  path.join(ud, 'Preferences'),
+  JSON.stringify({
+    electron: { devtools: { preferences: { currentDockState: '"undocked"' } } },
+  }),
 );
 
 // ---------- CDP ----------
@@ -134,6 +154,31 @@ async function until(fn, ms = 8000, step = 150) {
   }
   return v;
 }
+// Janelas nativas de topo, visíveis, com título "DevTools", do processo `pid` (Windows). É a
+// janela branca solta do F12 (09/12): o openDevTools() sem `mode` numa WebContentsView abre
+// a janela do Chromium, que rouba o frontend do host encaixado. Fora do Windows: null (pula).
+function nativeDevToolsWindows(pid) {
+  if (process.platform !== 'win32') return null;
+  const ps = `Add-Type @"
+using System; using System.Text; using System.Runtime.InteropServices;
+public class W { public delegate bool P(IntPtr h, IntPtr l);
+[DllImport("user32.dll")] public static extern bool EnumWindows(P p, IntPtr l);
+[DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint p); }
+"@
+$n=0; [W]::EnumWindows({ param($h,$l) if ([W]::IsWindowVisible($h)) { $sb = New-Object Text.StringBuilder 256; [void][W]::GetWindowText($h,$sb,256); $p=0; [void][W]::GetWindowThreadProcessId($h,[ref]$p); if ($sb.ToString() -eq 'DevTools' -and $p -eq ${pid}) { $script:n++ } }; $true }, [IntPtr]::Zero) | Out-Null; $n`;
+  try {
+    return Number(
+      require('child_process')
+        .execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8' })
+        .trim(),
+    );
+  } catch {
+    return null;
+  }
+}
+
 const siteTarget =
   (pathPart = '/') =>
   (t) =>
@@ -368,6 +413,90 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
     if (ENGINE === 'view')
       await okd((await app.ev(`window.api.previewView.count()`)) === 1, 'registro volta a 1');
 
+    // 5b. login HTTP: o site pede usuário e senha
+    {
+      const form = (extra = '') => app.ev(`!!document.querySelector('[data-http-auth]${extra}')`);
+      const fill = (user, pass) =>
+        app.ev(
+          `(()=>{const f=document.querySelector('[data-http-auth]');const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;[${JSON.stringify(user)},${JSON.stringify(pass)}].forEach((v,k)=>{const i=f.querySelectorAll('input')[k];set.call(i,v);i.dispatchEvent(new Event('input',{bubbles:true}))});setTimeout(()=>f.requestSubmit(),50)})()`,
+        );
+      const text = () => site.ev(`document.body.innerText`);
+      const home = await site.ev(`location.href`);
+      const go = (p) => site.ev(`void setTimeout(()=>{location.href=${JSON.stringify(p)}},0)`);
+      await go('/auth');
+      await okd(await until(() => form()), '401 Basic abre o pedido de login');
+      await okd(
+        await until(() =>
+          app.ev(`document.activeElement===document.querySelector('[data-http-auth] input')`),
+        ),
+        'campo de usuário com foco',
+      );
+      if (ENGINE === 'view') {
+        // Pelo registro, não por visibilityState: com a foto pendente (a carga está parada no
+        // login) o Chromium mantém a página 'visible' mesmo com a view escondida.
+        const t0 = Date.now();
+        const hid = await until(
+          async () =>
+            (await app.ev(`window.api.previewView.inspect()`)).find((v) => v.kind === 'tab')
+              .visible === false,
+          8000,
+          20,
+        );
+        const ms = Date.now() - t0;
+        await okd(hid && ms < 1500, 'o site não fica por cima do pedido de login', { ms });
+      }
+      // Cancelar ANTES de acertar a senha: depois o Chromium a reaproveita e não pergunta mais.
+      await app.ev(
+        `document.querySelector('[data-http-auth] input').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`,
+      );
+      await okd(
+        await until(async () => /sem login/.test(await text())),
+        'Esc cancela: mostra o 401',
+      );
+      await go('/auth');
+      await okd(await until(() => form()), 'depois de cancelar, pergunta de novo');
+      await fill('ygor', 'errada');
+      await okd(
+        await until(() => form(' [role="alert"]')),
+        'senha errada: pergunta de novo e avisa',
+      );
+      await fill('ygor', 'certa');
+      await okd(await until(async () => /entrou/.test(await text())), 'senha certa entra no site');
+      await okd(!(await form()), 'o pedido de login fechou');
+      await go('/auth');
+      await sleep(800);
+      await okd(
+        !(await form()) && /entrou/.test(await text()),
+        'abrir de novo não pede a senha outra vez',
+      );
+      // A senha do site mudou (ou é outro servidor na mesma porta): a lembrada não serve mais.
+      await fetch(new URL('/pass/nova', home));
+      await go('/auth');
+      await okd(
+        await until(() => form(' [role="alert"]')),
+        'senha lembrada venceu: avisa e pergunta',
+      );
+      await fill('ygor', 'nova');
+      await okd(await until(async () => /entrou/.test(await text())), 'senha nova entra no site');
+      const KEY = `document.querySelector('button[title*="usuário e senha"]')`;
+      await okd(await until(() => app.ev(`!!${KEY}`)), 'botão de trocar a senha na barra de URL');
+      await app.ev(`${KEY}.click()`);
+      await okd(
+        (await until(() => form())) && !(await form(' [role="alert"]')),
+        'o botão esquece a senha e pergunta de novo',
+      );
+      await sleep(700);
+      const shot = await app.send('Page.captureScreenshot', { format: 'png' });
+      // SMOKE_SHOT=<arquivo.png>: guarda o print do modal pra conferir no olho.
+      if (process.env.SMOKE_SHOT)
+        fs.writeFileSync(process.env.SMOKE_SHOT, Buffer.from(shot.result.data, 'base64'));
+      await fill('ygor', 'nova');
+      await until(async () => /entrou/.test(await text()));
+      await go(home);
+      await okd(await until(() => site.ev(`!!document.getElementById('blank')`)), 'volta ao site');
+      await sleep(800);
+    }
+
     // 6. DevTools encaixado, pelo botão da barra (o F12 com o foco no site vem do
     // before-input-event do main, que o teclado SINTÉTICO do CDP não dispara — medido: 0
     // disparos. O atalho usa o mesmo attachBrowserChrome do <webview>, que já funcionava.)
@@ -385,6 +514,8 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
       const ins = await app.ev(`window.api.previewView.inspect()`);
       const host = ins && ins.find((v) => v.kind === 'devtools');
       await okd(host && host.bounds.width > 200, 'host com largura do painel do DevTools', host);
+      const soltas = nativeDevToolsWindows(proc.pid);
+      if (soltas !== null) await okd(soltas === 0, 'nenhuma janela "DevTools" solta', soltas);
       await app.ev(BUG);
       const dtClosed = await until(
         async () => (await app.ev(`window.api.previewView.count()`)) === 1,
@@ -440,8 +571,8 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
       await click('/Expandir chat|Expand chat/i');
       await viewOk('chat de volta: site na largura do painel');
 
-      // Preview recolhido: a view some INTEIRA (antes ficava 1px do site na borda) e a
-      // divisória também; quem reabre é o botão fixo da barra de título.
+      // Preview recolhido: a view some INTEIRA (antes ficava 1px do site na borda); a
+      // linha de 1px da divisória FICA, pra arrastar de volta (ver handleEl no App.jsx).
       await click('/Recolher pré-visualização|Collapse preview/i');
       await sleep(1200);
       const gone = await site.ev(`document.visibilityState`);
@@ -450,8 +581,8 @@ const RAF_EXPR = `new Promise(r=>{const a=window.__raf;setTimeout(()=>r({raf:win
         `document.querySelector('[data-panel-resize-handle-id]')?.offsetWidth ?? -1`,
       );
       await okd(
-        gone === 'hidden' && tabV.visible !== true && handleW === 0,
-        'Preview recolhido: site e divisória somem',
+        gone === 'hidden' && tabV.visible === false && handleW === 1,
+        'Preview recolhido: o site some e a linha da divisória fica na borda',
         { vis: gone, view: tabV.visible, handleW },
       );
       await click('/Expandir pré-visualização|Expand preview/i');

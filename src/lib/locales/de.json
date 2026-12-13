@@ -101,6 +101,7 @@
     "remove_button": "Entfernen",
     "move_claude_tooltip": "Ziehen, um Claude auf die andere Seite zu verschieben",
     "drag_open_preview": "Ziehen, um die Vorschau wieder zu öffnen",
+    "drag_open_chat": "Ziehen, um den Chat wieder zu öffnen",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Sicherer Modus",
     "md_toggle_edit": "Markdown bearbeiten",
     "md_toggle_preview": "Gerendert anzeigen",
-    "md_mode_compact": "Kompakt",
-    "md_mode_reading": "Lesen (größere Schrift, schmale Spalte)",
-    "md_mode_wide": "Breit (volle Breite)",
-    "md_zoom_in": "Text vergrößern (Strg + Mausrad)",
-    "md_zoom_out": "Text verkleinern (Strg + Mausrad)",
+    "md_theme_dark": "Im Dunkelmodus lesen",
+    "md_theme_light": "Im Hellmodus lesen",
+    "md_zoom_in": "Vergrößern (Strg + Mausrad)",
+    "md_zoom_out": "Verkleinern (Strg + Mausrad)",
     "md_zoom_reset": "Auf 100 % zurücksetzen",
     "md_button_edit": "Bearbeiten",
     "md_button_preview": "Vorschau",
@@ -1014,5 +1014,16 @@
     "projects": "Projekte",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Anmelden",
+    "message": "{host} verlangt einen Benutzernamen und ein Passwort.",
+    "proxy_message": "Der Proxy {host} verlangt einen Benutzernamen und ein Passwort.",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "sign_in": "Anmelden",
+    "failed": "Benutzername oder Passwort falsch. Versuche es erneut.",
+    "insecure": "Die Verbindung zu dieser Website ist nicht sicher: Das Passwort wird unverschlüsselt gesendet.",
+    "change": "Benutzernamen und Passwort dieser Website ändern"
   }
 }

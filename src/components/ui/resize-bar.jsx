@@ -4,7 +4,9 @@ import { cn } from '@/lib/utils';
 // Alça de redimensionamento, igual à do shadcn (ResizableHandle withHandle),
 // mas controlada por onMouseDown (pros nossos resizers custom: rail, devtools, árvore, drawer).
 // orientation="vertical" (padrão) separa colunas; "horizontal" separa linhas (drawer inferior).
-export function ResizeBar({ onMouseDown, className, orientation = 'vertical' }) {
+// gripSide ('start' | 'end', só vertical): aba encostada inteira de UM lado da linha, em vez
+// de centrada nela. Ao lado do site (WebContentsView) a metade centrada ficava atrás dele.
+export function ResizeBar({ onMouseDown, className, orientation = 'vertical', gripSide = null }) {
   const horizontal = orientation === 'horizontal';
   return (
     // Passthrough pra oclusão do Preview: o pegador e a área de pegar (::after) passam
@@ -27,6 +29,9 @@ export function ResizeBar({ onMouseDown, className, orientation = 'vertical' }) 
         className={cn(
           'z-10 flex items-center justify-center rounded-sm border bg-card',
           horizontal ? 'h-3 w-5' : 'h-5 w-3',
+          !horizontal && gripSide && 'absolute top-1/2 -translate-y-1/2',
+          !horizontal && gripSide === 'start' && 'right-0 rounded-r-none border-r-0',
+          !horizontal && gripSide === 'end' && 'left-0 rounded-l-none border-l-0',
         )}
       >
         {horizontal ? (

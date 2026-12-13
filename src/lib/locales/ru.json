@@ -101,6 +101,7 @@
     "remove_button": "Убрать",
     "move_claude_tooltip": "Перетащите, чтобы переместить Claude на другую сторону",
     "drag_open_preview": "Перетащите, чтобы вернуть превью",
+    "drag_open_chat": "Перетащите, чтобы вернуть чат",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Защищённый режим",
     "md_toggle_edit": "Редактировать markdown",
     "md_toggle_preview": "Показать отрисованное",
-    "md_mode_compact": "Компактный",
-    "md_mode_reading": "Чтение (крупный шрифт, узкая колонка)",
-    "md_mode_wide": "Широкий (во всю ширину)",
-    "md_zoom_in": "Увеличить текст (Ctrl + колесо)",
-    "md_zoom_out": "Уменьшить текст (Ctrl + колесо)",
+    "md_theme_dark": "Читать в тёмной теме",
+    "md_theme_light": "Читать в светлой теме",
+    "md_zoom_in": "Увеличить (Ctrl + колесо)",
+    "md_zoom_out": "Уменьшить (Ctrl + колесо)",
     "md_zoom_reset": "Вернуть 100%",
     "md_button_edit": "Изменить",
     "md_button_preview": "Предпросмотр",
@@ -1014,5 +1014,16 @@
     "projects": "Проекты",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Вход",
+    "message": "{host} запрашивает имя пользователя и пароль.",
+    "proxy_message": "Прокси-сервер {host} запрашивает имя пользователя и пароль.",
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "sign_in": "Войти",
+    "failed": "Неверное имя пользователя или пароль. Попробуйте ещё раз.",
+    "insecure": "Подключение к этому сайту не защищено: пароль передаётся без шифрования.",
+    "change": "Изменить имя пользователя и пароль для этого сайта"
   }
 }

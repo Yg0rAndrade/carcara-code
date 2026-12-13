@@ -40,6 +40,7 @@ import { SettingsModal } from './components/SettingsModal.jsx';
 import { SetupScreen } from './components/SetupScreen.jsx';
 import { RemoteProjectModal } from '@/components/RemoteProjectModal.jsx';
 import { NewProjectAiModal } from '@/components/NewProjectAiModal.jsx';
+import { HttpAuthModal } from '@/components/HttpAuthModal.jsx';
 import { UpdatePill } from './components/UpdatePill.jsx';
 import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 import { Toaster } from './components/ui/toaster.jsx';
@@ -822,12 +823,23 @@ export default function App() {
       }}
     />
   );
-  const barEl = <ResizeBar onMouseDown={startRailResize} />;
+  // Rail encostado no lado do chat (rail | chat | Preview, ou o espelho).
+  const railBesideChat = !railHidden && claudeLeft === railFirst;
+  // Divisória do rail. Por camadas: com o chat recolhido ao lado do rail, ela some e fica só
+  // a linha que reabre o chat (duas linhas coladas confundiam, e mexer no rail é raro); com o
+  // chat aberto ela volta, aba centrada (os dois lados são DOM). Com o site do outro lado
+  // (WebContentsView, desenha por cima do DOM) a aba fica inteira do lado do rail.
+  const barEl =
+    chatCollapsed && railBesideChat ? null : (
+      <ResizeBar
+        onMouseDown={startRailResize}
+        gripSide={railBesideChat ? null : railFirst ? 'start' : 'end'}
+      />
+    );
 
-  // Sem projeto o Preview não tem cabeçalho (nem botão de reabrir o chat): devolve o chat.
-  useEffect(() => {
-    if (!active && chatCollapsed) chatPanelRef.current?.expand();
-  }, [active, chatCollapsed]);
+  // Sem projeto o layout se comporta igual (arrastar/recolher livre). Antes um efeito
+  // reabria o chat à força sem projeto, e brigava com o arraste: a tela piscava. Quem traz
+  // o chat de volta é a linha da divisória ou o botão fixo da barra de título.
 
   const chatPanel = (
     <ResizablePanel
@@ -904,26 +916,37 @@ export default function App() {
   // Divisória: só arrastar (pegador ⠿ numa aba colada na linha, do lado do chat — o site do
   // Preview é uma WebContentsView e desenha por cima de todo o DOM). Abrir/fechar painel NÃO
   // mora aqui: são os botões fixos da barra de título (o mesmo botão abre e fecha, nunca
-  // muda de lugar). Com o chat recolhido a divisória some (a aba ficaria fora da janela).
-  // Com o Preview recolhido ela FICA, colada na borda da janela: arrastá-la traz o navegador
-  // de volta (a lib reabre o painel colapsável). Com `hidden` o retângulo dela seria zero e
-  // o react-resizable-panels nunca iniciaria o arraste.
+  // muda de lugar). Painel recolhido: a divisória FICA, colada na borda, e arrastar a
+  // mesma aba pro lado abre o painel; arrastar de volta fecha (a lib recolhe abaixo do
+  // mínimo). Nunca `hidden`: o retângulo seria zero e o arraste nunca começaria.
+  // A aba fica do lado do chat. Com o chat recolhido ela SOME (sobraria um pedaço espiando
+  // atrás do site ou em cima do rail): o que importa é a linha, que continua arrastável.
   const handleEl = (
     <ResizableHandle
       key="handle"
       onDragging={setSplitDragging}
-      title={previewCollapsed ? t('app.drag_open_preview') : undefined}
-      className={chatCollapsed ? 'hidden' : undefined}
+      title={
+        chatCollapsed
+          ? t('app.drag_open_chat')
+          : previewCollapsed
+            ? t('app.drag_open_preview')
+            : undefined
+      }
     >
-      <div
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute top-1/2 z-20 grid h-8 w-3 -translate-y-1/2 place-items-center border bg-card text-muted-foreground shadow-sm [&_svg]:size-3',
-          claudeLeft ? 'right-0 rounded-l-md border-r-0' : 'left-0 rounded-r-md border-l-0',
-        )}
-      >
-        <GripVertical />
-      </div>
+      {!chatCollapsed && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            // A aba inteira pega o arraste (o mousedown sobe pra divisória), não só a linha
+            // de 1px: ao lado do site a metade da área de pegar da linha nem recebe o mouse.
+            'absolute z-20 grid h-8 w-3 -translate-y-1/2 cursor-col-resize place-items-center border bg-card text-muted-foreground shadow-sm transition-colors [&_svg]:size-3 [[data-resize-handle-state=drag]>&]:text-primary [[data-resize-handle-state=hover]>&]:text-primary',
+            'top-1/2',
+            claudeLeft ? 'right-0 rounded-l-md border-r-0' : 'left-0 rounded-r-md border-l-0',
+          )}
+        >
+          <GripVertical />
+        </div>
+      )}
     </ResizableHandle>
   );
 
@@ -974,7 +997,6 @@ export default function App() {
         panels={{
           claudeLeft,
           chatOpen: !chatCollapsed,
-          hasProject: !!active,
           previewOpen: !previewCollapsed,
           onToggleChat: toggleChat,
           onTogglePreview: togglePreview,
@@ -1077,6 +1099,7 @@ export default function App() {
             setSettingsOpen(true);
           }}
         />
+        <HttpAuthModal />
         <CommandPalette
           open={paletteOpen}
           onClose={() => setPaletteOpen(false)}

@@ -101,6 +101,7 @@
     "remove_button": "Usuń",
     "move_claude_tooltip": "Przeciągnij, aby przenieść Claude na drugą stronę",
     "drag_open_preview": "Przeciągnij, aby przywrócić podgląd",
+    "drag_open_chat": "Przeciągnij, aby przywrócić czat",
     "width_phone": "phone",
     "width_tablet": "tablet",
     "width_desktop": "desktop"
@@ -237,11 +238,10 @@
     "env_raw_hide_btn": "Tryb bezpieczny",
     "md_toggle_edit": "Edytuj markdown",
     "md_toggle_preview": "Zobacz wyrenderowane",
-    "md_mode_compact": "Kompaktowy",
-    "md_mode_reading": "Czytanie (większa czcionka, wąska kolumna)",
-    "md_mode_wide": "Szeroki (pełna szerokość)",
-    "md_zoom_in": "Powiększ tekst (Ctrl + kółko)",
-    "md_zoom_out": "Pomniejsz tekst (Ctrl + kółko)",
+    "md_theme_dark": "Czytaj w trybie ciemnym",
+    "md_theme_light": "Czytaj w trybie jasnym",
+    "md_zoom_in": "Powiększ (Ctrl + kółko)",
+    "md_zoom_out": "Pomniejsz (Ctrl + kółko)",
     "md_zoom_reset": "Przywróć 100%",
     "md_button_edit": "Edytuj",
     "md_button_preview": "Podgląd",
@@ -1014,5 +1014,16 @@
     "projects": "Projekty",
     "hide_rail": "Collapse sidebar",
     "show_rail": "Show sidebar"
+  },
+  "httpAuth": {
+    "title": "Zaloguj się",
+    "message": "{host} wymaga nazwy użytkownika i hasła.",
+    "proxy_message": "Serwer proxy {host} wymaga nazwy użytkownika i hasła.",
+    "username": "Nazwa użytkownika",
+    "password": "Hasło",
+    "sign_in": "Zaloguj się",
+    "failed": "Nieprawidłowa nazwa użytkownika lub hasło. Spróbuj ponownie.",
+    "insecure": "Połączenie z tą witryną nie jest bezpieczne: hasło jest wysyłane bez szyfrowania.",
+    "change": "Zmień nazwę użytkownika i hasło tej witryny"
   }
 }
