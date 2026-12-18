@@ -764,6 +764,9 @@ ${sid}`;
   // É o detalhe fino (qual aba) que o rail (agregado por projeto) não mostra.
   const [sessionActivity, setSessionActivity] = useState({});
   const [layout, setLayout] = useState(null); // árvore de painéis do projeto ativo
+  // De que projeto são `layout` e `sessions`. Na troca de projeto eles ainda são os do
+  // anterior por alguns instantes (a lista vem por IPC).
+  const [layoutProject, setLayoutProject] = useState(null);
   const layoutRef = useRef(null);
   const [focusedPane, setFocusedPane] = useState(null);
   const focusedPaneRef = useRef(null);
@@ -870,6 +873,7 @@ ${sid}`;
     if (!activeProject) {
       setSessions([]);
       setLayout(null);
+      setLayoutProject(null);
       layoutRef.current = null;
       setFocusedPane(null);
       setProjectAis(null);
@@ -891,6 +895,7 @@ ${sid}`;
       const tree = reconcile(loadLayout(activeProject), ids, ids[0]);
       layoutRef.current = tree;
       setLayout(tree);
+      setLayoutProject(activeProject);
       saveLayout(activeProject, tree);
       setFocusedPane(firstPane(tree)?.id ?? null);
     })();
@@ -1088,7 +1093,8 @@ ${sid}`;
   // Registra os chats de plugin das abas do projeto ativo (os de outros projetos ficam).
   useEffect(() => {
     if (!chatPlugin) return setPluginViews([]);
-    if (!activeProject || !layout) return;
+    // Sem esta checagem, trocar de projeto registrava as abas do anterior no novo.
+    if (!activeProject || !layout || layoutProject !== activeProject) return;
     const add = allPanes(layout)
       .flatMap((p) => p.tabs)
       .filter(isPluginSession)
@@ -1099,7 +1105,7 @@ ${sid}`;
       return fresh.length ? [...cur, ...fresh] : cur;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layout, activeProject, sessions, chatPlugin]);
+  }, [layout, layoutProject, activeProject, sessions, chatPlugin]);
 
   // Reajusta os terminais visíveis quando o painel inteiro muda de tamanho.
   useEffect(() => {

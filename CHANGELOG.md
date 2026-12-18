@@ -5,6 +5,11 @@ Notas de versão do Carcará Code. As versões seguem versionamento semântico
 
 ## [Unreleased]
 
+### Corrigido
+
+- **Barras do topo alinhadas:** a busca de arquivos e a faixa de abas do Código agora têm a
+  mesma altura da barra de sessões.
+
 ## [0.1.20] — 2026-12-12
 
 ### Adicionado

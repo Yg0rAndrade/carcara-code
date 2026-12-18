@@ -1186,8 +1186,10 @@ export function CodeView({ active, openRequest, visible = true }) {
           <>
             {/* Cabeçalho da árvore. Existe SEMPRE — inclusive no remoto (a busca é
                 escondida lá), pra alça de mover ter onde morar. Local: busca. Remoto: o
-                diretório do outro lado. Recarregar fica no menu do botão direito. */}
-            <div className="flex shrink-0 items-center gap-1 border-b p-1.5">
+                diretório do outro lado. Recarregar fica no menu do botão direito.
+                h-11 = mesma altura da barra de sessões (ChatPanel) e da faixa de abas de
+                arquivos abaixo: as três ficam lado a lado e as linhas precisam casar. */}
+            <div className="flex h-11 shrink-0 items-center gap-1 border-b px-1.5">
               <span
                 onMouseDown={startTreeMove}
                 title={t('tree.move_tooltip')}
@@ -1369,7 +1371,7 @@ export function CodeView({ active, openRequest, visible = true }) {
             : 'shadow-[inset_7px_0_14px_-12px_rgba(0,0,0,0.22)]',
         )}
       >
-        <div className="flex h-9 shrink-0 items-center border-b bg-card">
+        <div className="flex h-11 shrink-0 items-center border-b bg-card">
           {tabs.length ? (
             <>
               <div className="flex h-full min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1.5">

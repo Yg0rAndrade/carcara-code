@@ -2349,13 +2349,15 @@ export function PreviewPanel({
       {/* Tira de abas discreta: só aparece quando o projeto tem MAIS DE UMA página
           aberta. Com uma só, fica com altura 0 (invisível) e o site ocupa tudo — a
           experiência de sempre. Ao surgir uma 2ª aba, ela "estica" pra baixo e o
-          preview encolhe um pouquinho. É o padrão de navegador, sem virar navegador. */}
+          preview encolhe um pouquinho. É o padrão de navegador, sem virar navegador.
+          A borda mora na linha de DENTRO: na caixa de fora ela ocuparia 1px mesmo com
+          altura 0 e desalinharia as barras em relação ao chat. */}
       {active && (
         <div
-          className="shrink-0 overflow-hidden border-b bg-card transition-[height] duration-200 ease-out"
+          className="shrink-0 overflow-hidden bg-card transition-[height] duration-200 ease-out"
           style={{ height: inPreview && mode === 'web' && tabBar.tabs.length > 1 ? 36 : 0 }}
         >
-          <div className="flex h-9 items-stretch overflow-x-auto">
+          <div className="flex h-9 items-stretch overflow-x-auto border-b">
             {tabBar.tabs.map((tab) => (
               <TabChip
                 key={tab.id}
